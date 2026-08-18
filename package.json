@@ -5,6 +5,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
+		"build:sites": "pnpm build && node scripts/prepare-sites.mjs",
 		"start": "next start",
 		"lint": "next lint",
 		"screenshot": "node screenshot.js",
