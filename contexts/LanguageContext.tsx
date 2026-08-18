@@ -85,7 +85,20 @@ const translations = {
         hero: {
             developer: 'Desarrollador',
             engineer: 'Ingeniero',
-            founder: 'Fundador'
+            founder: 'Fundador',
+            tagline: 'Construyo productos digitales, bots de IA y herramientas open source que resuelven problemas reales.',
+            viewWork: 'Ver proyectos',
+            contactMe: 'Contáctame',
+            available: 'Disponible para proyectos',
+            chip1: '+10 años de código',
+            chip2: 'Open Source',
+            chip3: 'IA & Bots'
+        },
+        stats: {
+            years: 'Años de experiencia',
+            repos: 'Repositorios',
+            stars: 'Estrellas en GitHub',
+            projects: 'Proyectos destacados'
         },
         about: {
             title: 'Un poco sobre mí',
@@ -146,12 +159,22 @@ const translations = {
         },
         projects: {
             title: 'Proyectos',
+            kicker: 'Portafolio',
+            subtitle: 'Una selección de productos, bots y librerías open source que he construido.',
+            viewAll: 'Ver todos en GitHub',
             viewProject: 'Ver proyecto',
             liveDemo: 'Demo en vivo',
             sourceCode: 'Código fuente'
         },
         skills: {
-            title: 'Habilidades'
+            title: 'Habilidades',
+            kicker: 'Stack tecnológico',
+            categories: {
+                frontend: 'Frontend',
+                backend: 'Backend',
+                devops: 'DevOps',
+                ai: 'Inteligencia Artificial'
+            }
         },
         contact: {
             title: 'Contáctame',
@@ -162,6 +185,9 @@ const translations = {
                 message: 'Mensaje',
                 send: 'Enviar'
             }
+        },
+        footer: {
+            madeWith: 'Hecho con Next.js y Three.js'
         },
         meta: {
             description: 'Andres Aya - Desarrollador, Ingeniero, Fundador'
@@ -185,7 +211,20 @@ const translations = {
         hero: {
             developer: 'Developer',
             engineer: 'Engineer',
-            founder: 'Founder'
+            founder: 'Founder',
+            tagline: 'I build digital products, AI bots and open source tools that solve real problems.',
+            viewWork: 'View projects',
+            contactMe: 'Contact me',
+            available: 'Available for projects',
+            chip1: '10+ years of code',
+            chip2: 'Open Source',
+            chip3: 'AI & Bots'
+        },
+        stats: {
+            years: 'Years of experience',
+            repos: 'Repositories',
+            stars: 'GitHub stars',
+            projects: 'Featured projects'
         },
         about: {
             title: 'A little about me',
@@ -246,12 +285,22 @@ const translations = {
         },
         projects: {
             title: 'Projects',
+            kicker: 'Portfolio',
+            subtitle: 'A selection of products, bots and open source libraries I have built.',
+            viewAll: 'View all on GitHub',
             viewProject: 'View project',
             liveDemo: 'Live demo',
             sourceCode: 'Source code'
         },
         skills: {
-            title: 'Skills'
+            title: 'Skills',
+            kicker: 'Tech stack',
+            categories: {
+                frontend: 'Frontend',
+                backend: 'Backend',
+                devops: 'DevOps',
+                ai: 'Artificial Intelligence'
+            }
         },
         contact: {
             title: 'Contact me',
@@ -262,6 +311,9 @@ const translations = {
                 message: 'Message',
                 send: 'Send'
             }
+        },
+        footer: {
+            madeWith: 'Made with Next.js and Three.js'
         },
         meta: {
             description: 'Andres Aya - Developer, Engineer, Founder'

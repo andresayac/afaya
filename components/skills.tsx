@@ -1,80 +1,71 @@
-import { Timeline, TimelineItem } from "./timeline";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useReveal } from "../hooks/useReveal";
+
+interface SkillCategory {
+    titleKey: string;
+    gradient: string;
+    skills: string[];
+}
+
+const categories: SkillCategory[] = [
+    {
+        titleKey: "skills.categories.frontend",
+        gradient: "linear-gradient(90deg, #007CF0, #00DFD8)",
+        skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "ExtJS", "Next.js", "TailwindCSS", "Bootstrap"],
+    },
+    {
+        titleKey: "skills.categories.backend",
+        gradient: "linear-gradient(90deg, #7928CA, #FF0080)",
+        skills: ["Python", "PHP", "Node.js", "Laravel", "Flask", "Express", "MySQL", "MongoDB", "SQLite", "REST API", "WebSockets"],
+    },
+    {
+        titleKey: "skills.categories.devops",
+        gradient: "linear-gradient(90deg, #FF4D4D, #F9CB28)",
+        skills: ["Linux", "Docker", "Kubernetes", "Git", "GitHub", "GitLab", "Heroku", "Netlify", "Vercel"],
+    },
+    {
+        titleKey: "skills.categories.ai",
+        gradient: "linear-gradient(90deg, #00C6FF, #0072FF)",
+        skills: ["TensorFlow", "PyTorch", "DialogFlow", "OpenAI", "Huggingface", "Llama3"],
+    },
+];
+
+function SkillGroup({ category, index }: { category: SkillCategory; index: number }) {
+    const { t } = useLanguage();
+    const { ref, visible } = useReveal<HTMLDivElement>(0.15);
+
+    return (
+        <div
+            ref={ref}
+            className={`skill-group reveal ${visible ? "visible" : ""}`}
+            style={{ transitionDelay: `${index * 100}ms` }}
+        >
+            <h3 style={{ backgroundImage: category.gradient }}>{t(category.titleKey)}</h3>
+            <ul>
+                {category.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                ))}
+            </ul>
+        </div>
+    );
+}
 
 export function Skills() {
     const { t } = useLanguage();
-    
+    const { ref, visible } = useReveal<HTMLDivElement>(0.05);
+
     return (
         <div id="skills">
-            <h2
-                style={{
-                    background: "var(--background)",
-                    flex: 1,
-                    zIndex: 1,
-                    position: "relative",
-                    textAlign: "center",
-                    paddingBottom: "3rem",
-                    paddingTop: "10rem",
-                    fontSize: "4rem",
-                }}
-            >
-                {t('skills.title')}
-            </h2>
+            <div ref={ref} className={`section-heading reveal ${visible ? "visible" : ""}`}>
+                <span className="section-kicker">{t("skills.kicker")}</span>
+                <h2>{t("skills.title")}</h2>
+            </div>
 
-            <Timeline>
-                <TimelineItem date="Frontend" >
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>React</li>
-                        <li>Vue.js</li>
-                        <li>ExtJS</li>                         
-                        <li>Next.js</li>                       
-                        <li>TailwindCSS</li>
-                        <li>Bootstrap</li>
-                    </ul>
-                </TimelineItem>
-                <TimelineItem date="Backend">
-                    <ul>
-                        <li>Python</li>
-                        <li>PHP</li>
-                        <li>Node.js</li>
-                        <li>Laravel</li>
-                        <li>Flask</li>
-                        <li>Express</li>
-                        <li>MySQL</li>
-                        <li>MongoDB</li>
-                        <li>SQLite</li>
-                        <li>REST API</li>
-                        <li>WebSockets</li>
-                    </ul>
-                </TimelineItem>
-                <TimelineItem date="DevOps">
-                    <ul>
-                        <li>Linux</li>
-                        <li>Docker</li>
-                        <li>Kubernetes</li>
-                        <li>Git</li>
-                        <li>GitHub</li>
-                        <li>GitLab</li>
-                        <li>Heroku</li>
-                        <li>Netlify</li>
-                        <li>Vercel</li>
-                    </ul>
-                </TimelineItem>
-                <TimelineItem date="IA">
-                    <ul>                       
-                        <li>TensorFlow</li>
-                        <li>PyTorch</li>
-                        <li>DialogFlow</li>
-                        <li>OpenAI</li>
-                        <li>Huggingface</li>
-                        <li>Llama3</li>                        
-                    </ul>
-                </TimelineItem>
-            </Timeline>
-
+            <div className="skills-grid">
+                {categories.map((category, i) => (
+                    <SkillGroup key={category.titleKey} category={category} index={i} />
+                ))}
+            </div>
         </div>
     );
 }

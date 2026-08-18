@@ -4,6 +4,9 @@ import { Hero } from "../components/hero";
 import { Projects } from "../components/projects";
 import { Contact } from "../components/contact";
 import { Skills } from "../components/skills";
+import { Stats } from "../components/stats";
+import { Marquee } from "../components/marquee";
+import { Footer } from "../components/footer";
 import { TopControls } from "../components/TopControls";
 
 import { GitHub, LinkedIn, TwitterX } from "../components/images";
@@ -34,10 +37,13 @@ export default function Home() {
 
 				<div className="content">
 					<Hero />
+					<Marquee />
+					<Stats />
 					<Projects />
 					<About />
 					<Skills />
 					<Contact />
+					<Footer />
 				</div>
 				<div className="mail"></div>
 			</div>

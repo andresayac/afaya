@@ -11,10 +11,13 @@
 		"export": "next build"
 	},
 	"dependencies": {
+		"@react-three/drei": "^9.122.0",
+		"@react-three/fiber": "^8.18.0",
 		"@svgr/webpack": "^6.5.1",
 		"@types/node": "22.10.2",
 		"@types/react": "18.3.18",
 		"@types/react-dom": "18.3.5",
+		"@types/three": "^0.185.4",
 		"eslint": "9.17.0",
 		"eslint-config-next": "16.0.7",
 		"mini-css-extract-plugin": "^2.9.2",
@@ -23,6 +26,7 @@
 		"react-dom": "18.3.1",
 		"sass": "^1.83.4",
 		"sharp": "^0.33.5",
+		"three": "^0.185.1",
 		"typescript": "5.7.2"
 	},
 	"devDependencies": {
