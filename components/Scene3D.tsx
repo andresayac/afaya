@@ -1,4 +1,4 @@
-import { Float, MeshDistortMaterial } from "@react-three/drei";
+import { Edges } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -21,12 +21,12 @@ function seededRandom(seed: number) {
 function ParticleField({ dark, compact, reducedMotion }: { dark: boolean; compact: boolean; reducedMotion: boolean }) {
 	const points = useRef<THREE.Points>(null!);
 	const geometry = useMemo(() => {
-		const random = seededRandom(2026);
-		const count = compact ? 95 : 220;
+		const random = seededRandom(2013);
+		const count = compact ? 70 : 150;
 		const positions = new Float32Array(count * 3);
 
 		for (let i = 0; i < count; i += 1) {
-			positions[i * 3] = (random() - 0.5) * 17;
+			positions[i * 3] = (random() - 0.5) * 18;
 			positions[i * 3 + 1] = (random() - 0.5) * 11;
 			positions[i * 3 + 2] = (random() - 0.5) * 8;
 		}
@@ -39,16 +39,16 @@ function ParticleField({ dark, compact, reducedMotion }: { dark: boolean; compac
 	useEffect(() => () => geometry.dispose(), [geometry]);
 
 	useFrame((_, delta) => {
-		if (!reducedMotion) points.current.rotation.y += delta * 0.008;
+		if (!reducedMotion) points.current.rotation.y += delta * 0.006;
 	});
 
 	return (
 		<points ref={points} geometry={geometry}>
 			<pointsMaterial
-				color={dark ? "#7ddfff" : "#1668d9"}
-				size={compact ? 0.025 : 0.032}
+				color={dark ? "#63d9ff" : "#176ac0"}
+				size={compact ? 0.022 : 0.028}
 				transparent
-				opacity={dark ? 0.46 : 0.26}
+				opacity={dark ? 0.35 : 0.2}
 				sizeAttenuation
 				depthWrite={false}
 			/>
@@ -56,36 +56,132 @@ function ParticleField({ dark, compact, reducedMotion }: { dark: boolean; compac
 	);
 }
 
-function Orbit({ radius, tilt, color, speed }: { radius: number; tilt: number; color: string; speed: number }) {
-	const ring = useRef<THREE.Mesh>(null!);
-
-	useFrame((_, delta) => {
-		ring.current.rotation.z += delta * speed;
-	});
-
+function CodeLine({ x, y, width, color, opacity = 0.9 }: { x: number; y: number; width: number; color: string; opacity?: number }) {
 	return (
-		<mesh ref={ring} rotation={[tilt, 0, 0]}>
-			<torusGeometry args={[radius, 0.009, 8, 150]} />
-			<meshBasicMaterial color={color} transparent opacity={0.42} depthWrite={false} />
+		<mesh position={[x + width / 2, y, 0.085]}>
+			<boxGeometry args={[width, 0.055, 0.024]} />
+			<meshBasicMaterial color={color} transparent opacity={opacity} />
 		</mesh>
 	);
 }
 
-function Satellite({ position, color, scale = 1, reducedMotion }: { position: [number, number, number]; color: string; scale?: number; reducedMotion: boolean }) {
-	const satellite = (
-			<mesh position={position} scale={scale}>
-				<sphereGeometry args={[0.1, 20, 20]} />
-				<meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.4} roughness={0.18} />
-			</mesh>
-	);
+function Cursor({ position, color, reducedMotion }: { position: [number, number, number]; color: string; reducedMotion: boolean }) {
+	const material = useRef<THREE.MeshBasicMaterial>(null!);
 
-	return reducedMotion ? satellite : <Float speed={2.1} rotationIntensity={0.35} floatIntensity={1.15}>{satellite}</Float>;
+	useFrame(({ clock }) => {
+		material.current.opacity = reducedMotion ? 0.9 : 0.25 + Math.abs(Math.sin(clock.elapsedTime * 3.2)) * 0.75;
+	});
+
+	return (
+		<mesh position={position}>
+			<boxGeometry args={[0.025, 0.16, 0.028]} />
+			<meshBasicMaterial ref={material} color={color} transparent opacity={0.9} />
+		</mesh>
+	);
 }
 
-function DigitalCore({ dark, compact, reducedMotion }: { dark: boolean; compact: boolean; reducedMotion: boolean }) {
+function CodePanel({
+	dark,
+	position,
+	rotation,
+	scale = 1,
+	accent,
+	reducedMotion,
+	variant = "editor",
+}: {
+	dark: boolean;
+	position: [number, number, number];
+	rotation: [number, number, number];
+	scale?: number;
+	accent: string;
+	reducedMotion: boolean;
+	variant?: "editor" | "terminal";
+}) {
+	const panel = useRef<THREE.Group>(null!);
+	const lineColor = dark ? "#8b93a8" : "#546078";
+	const violet = dark ? "#9d7cff" : "#7040d4";
+	const pink = dark ? "#ff5ba8" : "#ca226a";
+	const green = dark ? "#4be6ac" : "#008f6b";
+	const lines = variant === "editor"
+		? [
+			{ x: -1.1, y: 0.64, w: 0.7, c: violet },
+			{ x: -0.34, y: 0.64, w: 1.05, c: lineColor },
+			{ x: -0.86, y: 0.39, w: 0.52, c: accent },
+			{ x: -0.26, y: 0.39, w: 1.32, c: lineColor },
+			{ x: -0.86, y: 0.14, w: 0.82, c: pink },
+			{ x: 0.04, y: 0.14, w: 0.74, c: lineColor },
+			{ x: -0.86, y: -0.11, w: 0.4, c: green },
+			{ x: -0.38, y: -0.11, w: 1.58, c: lineColor },
+			{ x: -0.86, y: -0.36, w: 1.16, c: accent },
+			{ x: 0.38, y: -0.36, w: 0.62, c: lineColor },
+			{ x: -1.1, y: -0.61, w: 0.86, c: violet },
+		]
+		: [
+			{ x: -1.18, y: 0.44, w: 0.18, c: green },
+			{ x: -0.92, y: 0.44, w: 1.48, c: lineColor },
+			{ x: -1.18, y: 0.14, w: 0.18, c: green },
+			{ x: -0.92, y: 0.14, w: 1.86, c: accent },
+			{ x: -1.18, y: -0.16, w: 0.18, c: green },
+			{ x: -0.92, y: -0.16, w: 1.18, c: lineColor },
+			{ x: -1.18, y: -0.46, w: 0.18, c: green },
+			{ x: -0.92, y: -0.46, w: 1.62, c: lineColor },
+		];
+
+	useFrame(({ clock }) => {
+		if (!reducedMotion) panel.current.position.y = position[1] + Math.sin(clock.elapsedTime * 0.45 + position[2]) * 0.035;
+	});
+
+	return (
+		<group ref={panel} position={position} rotation={rotation} scale={scale}>
+			<mesh>
+				<boxGeometry args={[3.35, 2.18, 0.09]} />
+				<meshPhysicalMaterial
+					color={dark ? "#070913" : "#eef3fb"}
+					roughness={0.22}
+					metalness={0.48}
+					transparent
+					opacity={dark ? 0.9 : 0.94}
+				/>
+				<Edges color={accent} transparent opacity={dark ? 0.46 : 0.3} />
+			</mesh>
+
+			<mesh position={[0, 0.86, 0.064]}>
+				<boxGeometry args={[3.22, 0.34, 0.025]} />
+				<meshBasicMaterial color={dark ? "#111522" : "#dfe7f4"} />
+			</mesh>
+
+			{["#ff5f57", "#febc2e", "#28c840"].map((color, index) => (
+				<mesh key={color} position={[-1.38 + index * 0.18, 0.86, 0.085]}>
+					<sphereGeometry args={[0.045, 14, 14]} />
+					<meshBasicMaterial color={color} />
+				</mesh>
+			))}
+
+			{variant === "editor" && (
+				<>
+					<mesh position={[-1.35, -0.12, 0.07]}>
+						<boxGeometry args={[0.02, 1.48, 0.02]} />
+						<meshBasicMaterial color={accent} transparent opacity={0.45} />
+					</mesh>
+					{[0.48, 0.12, -0.24, -0.6].map((y, index) => (
+						<mesh key={y} position={[-1.35, y, 0.085]}>
+							<sphereGeometry args={[0.05, 14, 14]} />
+							<meshBasicMaterial color={index === 2 ? pink : accent} />
+						</mesh>
+					))}
+				</>
+			)}
+
+			{lines.map((line, index) => (
+				<CodeLine key={`${line.y}-${index}`} x={line.x} y={line.y} width={line.w} color={line.c} opacity={index % 3 === 0 ? 1 : 0.72} />
+			))}
+			<Cursor position={[variant === "editor" ? -0.16 : 0.8, variant === "editor" ? -0.61 : -0.46, 0.09]} color={accent} reducedMotion={reducedMotion} />
+		</group>
+	);
+}
+
+function CodeWorkspace({ dark, compact, reducedMotion }: { dark: boolean; compact: boolean; reducedMotion: boolean }) {
 	const group = useRef<THREE.Group>(null!);
-	const shell = useRef<THREE.Mesh>(null!);
-	const wire = useRef<THREE.Mesh>(null!);
 	const motion = useRef<MotionState>({ pointerX: 0, pointerY: 0, scroll: 0 });
 
 	useEffect(() => {
@@ -100,7 +196,6 @@ function DigitalCore({ dark, compact, reducedMotion }: { dark: boolean; compact:
 		window.addEventListener("pointermove", updatePointer, { passive: true });
 		window.addEventListener("scroll", updateScroll, { passive: true });
 		updateScroll();
-
 		return () => {
 			window.removeEventListener("pointermove", updatePointer);
 			window.removeEventListener("scroll", updateScroll);
@@ -108,78 +203,35 @@ function DigitalCore({ dark, compact, reducedMotion }: { dark: boolean; compact:
 	}, []);
 
 	useFrame((state, delta) => {
-		const elapsed = state.clock.elapsedTime;
-		const scroll = Math.min(motion.current.scroll, 8);
-		const projectStage = THREE.MathUtils.smoothstep(scroll, 0.75, 3.3);
-		const journeyStage = THREE.MathUtils.smoothstep(scroll, 4.8, 7.4);
-		const targetX = compact ? 0 : 2.75 - projectStage * 0.85 + journeyStage * 0.55;
-		const targetY = compact ? 1.25 - projectStage * 1.1 : 0.25 - projectStage * 0.85 + journeyStage * 0.7;
-		const targetScale = compact ? 0.68 : 1 - projectStage * 0.28 + journeyStage * 0.1;
+		const scroll = Math.min(motion.current.scroll, 9);
+		const projectStage = THREE.MathUtils.smoothstep(scroll, 0.7, 3.4);
+		const historyStage = THREE.MathUtils.smoothstep(scroll, 4.2, 7.6);
+		const targetX = compact ? 0 : 2.55 - projectStage * 0.7 + historyStage * 0.4;
+		const targetY = compact ? 1.2 - projectStage * 0.7 : 0.2 - projectStage * 0.7 + historyStage * 0.55;
+		const targetScale = compact ? 0.68 : 1 - projectStage * 0.22 + historyStage * 0.06;
 
-		group.current.position.x = THREE.MathUtils.damp(group.current.position.x, targetX, 3.5, delta);
-		group.current.position.y = THREE.MathUtils.damp(group.current.position.y, targetY, 3.5, delta);
-		group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, targetScale, 3.5, delta));
+		group.current.position.x = THREE.MathUtils.damp(group.current.position.x, targetX, 3.2, delta);
+		group.current.position.y = THREE.MathUtils.damp(group.current.position.y, targetY, 3.2, delta);
+		group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, targetScale, 3.2, delta));
 
 		if (!reducedMotion) {
-			group.current.rotation.x = THREE.MathUtils.damp(
-				group.current.rotation.x,
-				-motion.current.pointerY * 0.12 + Math.sin(elapsed * 0.24) * 0.045,
-				3,
-				delta
-			);
-			group.current.rotation.y = THREE.MathUtils.damp(
-				group.current.rotation.y,
-				motion.current.pointerX * 0.15 + scroll * 0.16,
-				3,
-				delta
-			);
-			shell.current.rotation.y += delta * 0.085;
-			wire.current.rotation.x -= delta * 0.05;
-			wire.current.rotation.y += delta * 0.09;
+			group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -motion.current.pointerY * 0.08, 3, delta);
+			group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, motion.current.pointerX * 0.11 + scroll * 0.025, 3, delta);
+			group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.18) * 0.012;
 		}
 	});
 
-	const primary = dark ? "#6337ff" : "#1265d8";
-	const cyan = dark ? "#29e7ff" : "#007da9";
-	const pink = dark ? "#ff3fa4" : "#d41268";
+	const cyan = dark ? "#31ddff" : "#087cac";
+	const violet = dark ? "#8f72ff" : "#6540cc";
+	const green = dark ? "#45e8ad" : "#008c69";
 
 	return (
-		<group ref={group} position={[compact ? 0 : 2.75, compact ? 1.25 : 0.25, 0]}>
-			<pointLight color={cyan} intensity={dark ? 16 : 8} distance={7} position={[1.5, 1.7, 2]} />
-			<pointLight color={pink} intensity={dark ? 12 : 6} distance={6} position={[-1.8, -1.1, 1]} />
-
-			<mesh ref={shell} scale={1.16}>
-				<icosahedronGeometry args={[1, 6]} />
-				<MeshDistortMaterial
-					color={primary}
-					emissive={primary}
-					emissiveIntensity={dark ? 0.72 : 0.28}
-					roughness={0.2}
-					metalness={0.72}
-					distort={reducedMotion ? 0.18 : 0.34}
-					speed={reducedMotion ? 0 : 1.25}
-					transparent
-					opacity={dark ? 0.88 : 0.82}
-				/>
-			</mesh>
-
-			<mesh ref={wire} scale={1.42} rotation={[0.35, 0.5, 0.15]}>
-				<icosahedronGeometry args={[1, 2]} />
-				<meshBasicMaterial color={cyan} wireframe transparent opacity={dark ? 0.3 : 0.2} depthWrite={false} />
-			</mesh>
-
-			<mesh scale={0.43}>
-				<sphereGeometry args={[1, 28, 28]} />
-				<meshStandardMaterial color="#b8f7ff" emissive={cyan} emissiveIntensity={3} roughness={0.08} metalness={0.4} />
-			</mesh>
-
-			<Orbit radius={1.75} tilt={Math.PI / 2.8} color={cyan} speed={reducedMotion ? 0 : 0.035} />
-			<Orbit radius={2.12} tilt={Math.PI / 1.85} color={pink} speed={reducedMotion ? 0 : -0.022} />
-			<Orbit radius={2.42} tilt={Math.PI / 2.25} color={dark ? "#8c76ff" : "#3459a8"} speed={reducedMotion ? 0 : 0.016} />
-
-			<Satellite position={[1.43, 1.05, 0.3]} color={cyan} scale={1.1} reducedMotion={reducedMotion} />
-			<Satellite position={[-1.58, -0.78, 0.55]} color={pink} scale={0.82} reducedMotion={reducedMotion} />
-			<Satellite position={[0.28, -2.05, -0.2]} color="#ffc95c" scale={0.65} reducedMotion={reducedMotion} />
+		<group ref={group} position={[compact ? 0 : 2.55, compact ? 1.2 : 0.2, 0]}>
+			<pointLight color={cyan} intensity={dark ? 10 : 5} distance={8} position={[2.2, 2.2, 3]} />
+			<pointLight color={violet} intensity={dark ? 8 : 4} distance={7} position={[-2, -1.4, 2]} />
+			<CodePanel dark={dark} position={[0, 0, 0.5]} rotation={[-0.05, -0.12, 0.025]} accent={cyan} reducedMotion={reducedMotion} />
+			<CodePanel dark={dark} position={[0.72, 0.62, -0.88]} rotation={[0.06, -0.34, -0.035]} scale={0.82} accent={violet} reducedMotion={reducedMotion} />
+			<CodePanel dark={dark} position={[-0.58, -0.8, -0.45]} rotation={[-0.08, 0.24, 0.04]} scale={0.72} accent={green} reducedMotion={reducedMotion} variant="terminal" />
 		</group>
 	);
 }
@@ -208,14 +260,14 @@ export default function Scene3D() {
 	return (
 		<div className="world-canvas" aria-hidden="true">
 			<Canvas
-				dpr={[1, 1.5]}
-				camera={{ position: [0, 0, compact ? 8.2 : 7.6], fov: compact ? 52 : 44 }}
+				dpr={[1, 1.45]}
+				camera={{ position: [0, 0, compact ? 8.4 : 7.8], fov: compact ? 52 : 44 }}
 				gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
 			>
-				<ambientLight intensity={dark ? 0.34 : 0.72} />
-				<directionalLight position={[4, 4, 5]} intensity={dark ? 2.2 : 3.4} color="#c9f7ff" />
+				<ambientLight intensity={dark ? 0.48 : 0.92} />
+				<directionalLight position={[4, 5, 6]} intensity={dark ? 2 : 3.4} color="#d5f7ff" />
 				<ParticleField dark={dark} compact={compact} reducedMotion={reducedMotion} />
-				<DigitalCore dark={dark} compact={compact} reducedMotion={reducedMotion} />
+				<CodeWorkspace dark={dark} compact={compact} reducedMotion={reducedMotion} />
 			</Canvas>
 		</div>
 	);

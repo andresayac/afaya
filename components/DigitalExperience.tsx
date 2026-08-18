@@ -7,25 +7,26 @@ import { projects, Project } from "../data/projects";
 import { useScramble } from "../hooks/useScramble";
 import { GitHub, LinkedIn, TwitterX } from "./images";
 import { NotiAutoLogo } from "./icons/NotiAutoLogo";
+import { TextWithLinks } from "./TextWithLinks";
 
 const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false });
 
 const COPY = {
 	es: {
 		nav: { projects: "Proyectos", trajectory: "Trayectoria", capabilities: "Capacidades", contact: "Contacto" },
-		headerStatus: "Sistema disponible",
+		headerStatus: "Disponible para proyectos",
 		hero: {
-			eyebrow: "SOFTWARE ENGINEER · PRODUCT BUILDER",
-			line1: "Construyo sistemas",
-			line2: "que mueven ideas",
-			line3: "al mundo real.",
-			body: "Productos digitales, automatizaciones e inteligencia artificial diseñados para resolver problemas reales y escalar con intención.",
+			eyebrow: "SOFTWARE ENGINEER · FULLSTACK DEVELOPER",
+			line1: "Desarrollo software",
+			line2: "para convertir ideas",
+			line3: "en productos reales.",
+			body: "Construyo productos digitales, bots, automatizaciones y herramientas open source que resuelven problemas reales.",
 			primary: "Explorar mi trabajo",
 			secondary: "Iniciar proyecto",
 			availability: "Disponible para proyectos selectos",
 			location: "Bogotá · Colombia",
-			core: "NÚCLEO DIGITAL",
-			coreStatus: "ONLINE",
+			core: "PERFIL DE DESARROLLADOR",
+			coreStatus: "READY",
 			portraitAlt: "Retrato de Andres Aya",
 			scroll: "Desliza para explorar",
 		},
@@ -36,68 +37,61 @@ const COPY = {
 			{ value: "12+", label: "productos y labs" },
 		],
 		projects: {
-			kicker: "01 / MISIONES SELECCIONADAS",
+			kicker: "01 / PROYECTOS DESTACADOS",
 			title: "Productos con una razón para existir.",
 			body: "No son ejercicios visuales. Cada proyecto nace de una necesidad, conecta tecnología con personas y deja una base que puede seguir creciendo.",
 			open: "Abrir proyecto",
 			source: "Código",
-			featured: "PROYECTO CLAVE",
+			featured: "PROYECTO DESTACADO",
 			library: "Archivo de experimentos",
 			libraryBody: "Bots, librerías, herramientas y productos que documentan años de curiosidad aplicada.",
 			all: "Ver ecosistema completo",
 		},
 		journey: {
-			kicker: "02 / TRAYECTORIA",
-			title: "Una década siguiendo la curiosidad.",
-			body: "Mi carrera no empezó con un cargo. Empezó preguntándome cómo funcionaban las cosas y construyendo una respuesta.",
-			stages: [
-				{ year: "2013", code: "ORIGIN", title: "La primera línea", text: "PHP, una computadora compartida y la web del colegio. Aprender a programar convirtió la curiosidad en una herramienta." },
-				{ year: "2015", code: "SYSTEMS", title: "Servidores y Linux", text: "Monté mi primer VPS, experimenté con redes y entendí que el software también vive en la infraestructura." },
-				{ year: "2017", code: "ENGINEERING", title: "Ingeniería con contexto", text: "La universidad y la docencia sumaron matemáticas, sistemas, robótica y algo esencial: aprender a explicar ideas complejas." },
-				{ year: "2019", code: "PRODUCTION", title: "Construir para usuarios", text: "Laravel, React, Vue, Python, Node.js y sistemas reales. El código dejó de ser experimento para convertirse en producto." },
-				{ year: "2022—HOY", code: "PRODUCT + AI", title: "Productos, bots e IA", text: "Whatsper, NotiAuto, open source y agentes inteligentes. Hoy conecto ingeniería, producto y automatización para crear soluciones útiles." },
-			],
+			kicker: "02 / MI HISTORIA",
+			title: "De una computadora compartida a construir productos.",
+			body: "Esta es la historia completa: curiosidad, videojuegos, servidores, docencia, ingeniería, productos e inteligencia artificial.",
 		},
 		capabilities: {
-			kicker: "03 / MAPA DE CAPACIDADES",
-			title: "Tecnología conectada a resultados.",
-			body: "No colecciono herramientas. Las combino según el problema, el usuario y la etapa del producto.",
+			kicker: "03 / STACK Y EXPERIENCIA",
+			title: "Las herramientas con las que construyo.",
+			body: "Frontend, backend, infraestructura e inteligencia artificial conectados según las necesidades de cada proyecto.",
 			groups: [
-				{ id: "product", index: "A", title: "Producto & Frontend", description: "Interfaces rápidas, claras y preparadas para evolucionar desde un prototipo hasta un producto real.", skills: ["React", "Next.js", "Vue", "TypeScript", "Design Systems", "UX Engineering"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
-				{ id: "systems", index: "B", title: "Backend & Sistemas", description: "APIs, procesos asíncronos, datos e integraciones capaces de sostener experiencias confiables.", skills: ["Node.js", "Python", "PHP", "Laravel", "SQL", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
-				{ id: "ai", index: "C", title: "IA & Automatización", description: "Agentes, chatbots y flujos inteligentes diseñados alrededor de tareas concretas, no de demos vacías.", skills: ["LLMs", "AI Agents", "TTS", "NLP", "Computer Vision", "WhatsApp"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
-				{ id: "infra", index: "D", title: "Infraestructura", description: "Entornos reproducibles, despliegues y observabilidad para llevar una idea desde local hasta producción.", skills: ["Linux", "Docker", "Kubernetes", "GitHub Actions", "Cloud", "Monitoring"], evidence: ["SaaS", "Open Source", "Real-time systems"] },
+				{ id: "frontend", index: "A", file: "frontend.tsx", title: "Frontend", description: "Interfaces rápidas, claras y preparadas para evolucionar desde un prototipo hasta un producto real.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "ExtJS", "Next.js", "TailwindCSS", "Bootstrap"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
+				{ id: "backend", index: "B", file: "backend.py", title: "Backend", description: "APIs, datos, procesos asíncronos e integraciones capaces de sostener experiencias confiables.", skills: ["Python", "PHP", "Node.js", "Laravel", "Flask", "Express", "MySQL", "MongoDB", "SQLite", "REST API", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
+				{ id: "devops", index: "C", file: "deploy.yml", title: "DevOps", description: "Infraestructura y despliegues para llevar una idea desde el entorno local hasta producción.", skills: ["Linux", "Docker", "Kubernetes", "Git", "GitHub", "GitLab", "Heroku", "Netlify", "Vercel"], evidence: ["SaaS", "Open Source", "Real-time systems"] },
+				{ id: "ai", index: "D", file: "intelligence.py", title: "Inteligencia Artificial", description: "Modelos, chatbots y automatizaciones desarrollados alrededor de tareas concretas.", skills: ["TensorFlow", "PyTorch", "DialogFlow", "OpenAI", "Hugging Face", "Llama 3"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
 			],
 		},
 		contact: {
-			kicker: "04 / ABRIR CANAL",
+			kicker: "04 / CONTACTO",
 			title: "¿Construimos algo que todavía no existe?",
 			body: "Cuéntame el problema, la idea o el sistema que quieres llevar más lejos. Respondo personalmente.",
-			status: "CANAL DISPONIBLE",
+			status: "DISPONIBLE PARA CONVERSAR",
 			response: "Respuesta estimada · 24–48 h",
 			name: "Nombre",
 			email: "Email",
 			message: "¿Qué quieres construir?",
 			placeholder: "Producto, automatización, IA, colaboración…",
-			send: "Transmitir mensaje",
+			send: "Enviar mensaje",
 		},
 		footer: { note: "Diseñado y construido por Andres Aya", back: "Volver al inicio" },
 	},
 	en: {
 		nav: { projects: "Projects", trajectory: "Journey", capabilities: "Capabilities", contact: "Contact" },
-		headerStatus: "System available",
+		headerStatus: "Available for projects",
 		hero: {
-			eyebrow: "SOFTWARE ENGINEER · PRODUCT BUILDER",
-			line1: "I build systems",
-			line2: "that move ideas",
-			line3: "into the real world.",
-			body: "Digital products, automations and artificial intelligence designed to solve real problems and scale with intention.",
+			eyebrow: "SOFTWARE ENGINEER · FULLSTACK DEVELOPER",
+			line1: "I develop software",
+			line2: "that turns ideas",
+			line3: "into real products.",
+			body: "I build digital products, bots, automations and open source tools that solve real problems.",
 			primary: "Explore my work",
 			secondary: "Start a project",
 			availability: "Available for selected projects",
 			location: "Bogotá · Colombia",
-			core: "DIGITAL CORE",
-			coreStatus: "ONLINE",
+			core: "DEVELOPER PROFILE",
+			coreStatus: "READY",
 			portraitAlt: "Portrait of Andres Aya",
 			scroll: "Scroll to explore",
 		},
@@ -108,54 +102,73 @@ const COPY = {
 			{ value: "12+", label: "products & labs" },
 		],
 		projects: {
-			kicker: "01 / SELECTED MISSIONS",
+			kicker: "01 / FEATURED PROJECTS",
 			title: "Products with a reason to exist.",
 			body: "These are not visual exercises. Every project begins with a need, connects technology with people and leaves a foundation that can keep growing.",
 			open: "Open project",
 			source: "Source",
-			featured: "KEY PROJECT",
+			featured: "FEATURED PROJECT",
 			library: "Experiment archive",
 			libraryBody: "Bots, libraries, tools and products documenting years of applied curiosity.",
 			all: "View the full ecosystem",
 		},
 		journey: {
-			kicker: "02 / JOURNEY",
-			title: "A decade led by curiosity.",
-			body: "My career did not begin with a job title. It began by asking how things worked and building an answer.",
-			stages: [
-				{ year: "2013", code: "ORIGIN", title: "The first line", text: "PHP, a shared computer and my school's website. Learning to code turned curiosity into a tool." },
-				{ year: "2015", code: "SYSTEMS", title: "Servers and Linux", text: "I set up my first VPS, experimented with networks and learned that software also lives in infrastructure." },
-				{ year: "2017", code: "ENGINEERING", title: "Engineering with context", text: "University and teaching added mathematics, systems, robotics and something essential: learning to explain complex ideas." },
-				{ year: "2019", code: "PRODUCTION", title: "Building for users", text: "Laravel, React, Vue, Python, Node.js and real systems. Code stopped being an experiment and became a product." },
-				{ year: "2022—NOW", code: "PRODUCT + AI", title: "Products, bots and AI", text: "Whatsper, NotiAuto, open source and intelligent agents. Today I connect engineering, product and automation to create useful solutions." },
-			],
+			kicker: "02 / MY STORY",
+			title: "From a shared computer to building products.",
+			body: "The complete story: curiosity, videogames, servers, teaching, engineering, products and artificial intelligence.",
 		},
 		capabilities: {
-			kicker: "03 / CAPABILITY MAP",
-			title: "Technology connected to outcomes.",
-			body: "I do not collect tools. I combine them according to the problem, the user and the stage of the product.",
+			kicker: "03 / STACK AND EXPERIENCE",
+			title: "The tools I build with.",
+			body: "Frontend, backend, infrastructure and artificial intelligence connected according to each project's needs.",
 			groups: [
-				{ id: "product", index: "A", title: "Product & Frontend", description: "Fast, clear interfaces prepared to evolve from prototype to real product.", skills: ["React", "Next.js", "Vue", "TypeScript", "Design Systems", "UX Engineering"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
-				{ id: "systems", index: "B", title: "Backend & Systems", description: "APIs, asynchronous processes, data and integrations that sustain reliable experiences.", skills: ["Node.js", "Python", "PHP", "Laravel", "SQL", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
-				{ id: "ai", index: "C", title: "AI & Automation", description: "Agents, chatbots and intelligent flows designed around concrete tasks, not empty demos.", skills: ["LLMs", "AI Agents", "TTS", "NLP", "Computer Vision", "WhatsApp"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
-				{ id: "infra", index: "D", title: "Infrastructure", description: "Reproducible environments, deployments and observability to move an idea from local to production.", skills: ["Linux", "Docker", "Kubernetes", "GitHub Actions", "Cloud", "Monitoring"], evidence: ["SaaS", "Open Source", "Real-time systems"] },
+				{ id: "frontend", index: "A", file: "frontend.tsx", title: "Frontend", description: "Fast, clear interfaces prepared to evolve from prototype to real product.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "ExtJS", "Next.js", "TailwindCSS", "Bootstrap"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
+				{ id: "backend", index: "B", file: "backend.py", title: "Backend", description: "APIs, data, asynchronous processes and integrations that sustain reliable experiences.", skills: ["Python", "PHP", "Node.js", "Laravel", "Flask", "Express", "MySQL", "MongoDB", "SQLite", "REST API", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
+				{ id: "devops", index: "C", file: "deploy.yml", title: "DevOps", description: "Infrastructure and deployments to move an idea from local development into production.", skills: ["Linux", "Docker", "Kubernetes", "Git", "GitHub", "GitLab", "Heroku", "Netlify", "Vercel"], evidence: ["SaaS", "Open Source", "Real-time systems"] },
+				{ id: "ai", index: "D", file: "intelligence.py", title: "Artificial Intelligence", description: "Models, chatbots and automations developed around concrete tasks.", skills: ["TensorFlow", "PyTorch", "DialogFlow", "OpenAI", "Hugging Face", "Llama 3"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
 			],
 		},
 		contact: {
-			kicker: "04 / OPEN CHANNEL",
+			kicker: "04 / CONTACT",
 			title: "Shall we build something that does not exist yet?",
 			body: "Tell me about the problem, the idea or the system you want to take further. I reply personally.",
-			status: "CHANNEL AVAILABLE",
+			status: "AVAILABLE TO TALK",
 			response: "Estimated reply · 24–48 h",
 			name: "Name",
 			email: "Email",
 			message: "What do you want to build?",
 			placeholder: "Product, automation, AI, collaboration…",
-			send: "Transmit message",
+			send: "Send message",
 		},
 		footer: { note: "Designed and built by Andres Aya", back: "Back to top" },
 	},
 } as const;
+
+const JOURNEY_STAGES = [
+	{ key: "learning", date: { es: "Junio 2013", en: "June 2013" }, commit: "init: learn PHP" },
+	{ key: "computer", date: { es: "Agosto 2014", en: "August 2014" }, commit: "feat: get first computer" },
+	{ key: "linux", date: { es: "Julio 2015", en: "July 2015" }, commit: "build: deploy first VPS" },
+	{ key: "webdev", date: { es: "Febrero 2016", en: "February 2016" }, commit: "feat: build dynamic web" },
+	{ key: "university", date: { es: "Septiembre 2017", en: "September 2017" }, commit: "learn: systems engineering" },
+	{ key: "firstJob", date: { es: "Febrero 2018", en: "February 2018" }, commit: "teach: robotics and algorithms" },
+	{ key: "fullstack", date: { es: "Febrero 2019", en: "February 2019" }, commit: "career: become fullstack" },
+	{ key: "whatsper", date: { es: "Noviembre 2022", en: "November 2022" }, commit: "product: launch Whatsper" },
+	{ key: "notiauto", date: { es: "Mayo 2023", en: "May 2023" }, commit: "product: create NotiAuto" },
+	{ key: "chatbot", date: { es: "Julio 2023", en: "July 2023" }, commit: "feat: build chatbots" },
+	{ key: "ai", date: { es: "Dic. 2023 — Abr. 2024", en: "Dec. 2023 — Apr. 2024" }, commit: "research: explore AI" },
+	{ key: "tech", date: { es: "Nov. — Dic. 2024", en: "Nov. — Dec. 2024" }, commit: "learn: complete AI course" },
+	{ key: "future", date: { es: "Enero 2025 — Presente", en: "January 2025 — Present" }, commit: "chore: keep learning" },
+] as const;
+
+const STORY_LINKS = {
+	PHP: "https://www.php.net/",
+	"proyectos posteriores": "#projects",
+	"subsequent projects": "#projects",
+	Whatsper: "https://whatsper.co/",
+	NotiAuto: "https://notiauto.co/",
+	ChatBot: "https://github.com/andresayac/bot-wa-bing-ai/",
+	"Curso de IA": "https://storage.googleapis.com/certificados_algorand_public/Images/7_V_8_IA_1076201754.png",
+};
 
 function useInterfaceEffects(sectionIds: string[]) {
 	const [booting, setBooting] = useState(true);
@@ -164,7 +177,7 @@ function useInterfaceEffects(sectionIds: string[]) {
 
 	useEffect(() => {
 		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const visited = sessionStorage.getItem("afaya-digital-core");
+		const visited = sessionStorage.getItem("afaya-dev-portfolio");
 		if (reduced || visited) {
 			setBooting(false);
 			return;
@@ -172,7 +185,7 @@ function useInterfaceEffects(sectionIds: string[]) {
 
 		const timer = window.setTimeout(() => {
 			setBooting(false);
-			sessionStorage.setItem("afaya-digital-core", "ready");
+			sessionStorage.setItem("afaya-dev-portfolio", "ready");
 		}, 1250);
 		return () => window.clearTimeout(timer);
 	}, []);
@@ -298,7 +311,7 @@ function Hero() {
 
 			<div className="identity-module">
 				<div className="module-topline">
-					<span>AFAYA_ID / 001</span>
+					<span>profile.ts / andres</span>
 					<span className="online">● {copy.hero.coreStatus}</span>
 				</div>
 				<div className="portrait-window">
@@ -309,7 +322,7 @@ function Hero() {
 				</div>
 				<div className="module-data">
 					<span>{copy.hero.core}</span>
-					<strong>SOFTWARE / PRODUCT / AI</strong>
+					<strong>FULLSTACK / OPEN SOURCE / AI</strong>
 					<div className="signal-bars" aria-hidden="true">{[1,2,3,4,5,6].map((bar) => <i key={bar} />)}</div>
 				</div>
 			</div>
@@ -377,7 +390,7 @@ function ProjectsSection() {
 					<article className="mission-card" key={project.id} style={{ "--mission-accent": project.accent } as React.CSSProperties}>
 						<div className="mission-visual">
 							<ProjectVisual project={project} />
-							<div className="visual-chrome"><span>MISSION_0{index + 1}</span><span>LIVE SYSTEM</span></div>
+							<div className="visual-chrome"><span>PROJECT_0{index + 1}</span><span>PRODUCTION</span></div>
 						</div>
 						<div className="mission-content">
 							<div className="mission-label"><span>0{index + 1}</span>{copy.featured}</div>
@@ -418,32 +431,39 @@ function ProjectsSection() {
 }
 
 function JourneySection() {
-	const { language } = useLanguage();
+	const { language, t } = useLanguage();
 	const copy = COPY[language].journey;
-	const [active, setActive] = useState(copy.stages.length - 1);
-	const current = copy.stages[active];
+	const [active, setActive] = useState(0);
+	const current = JOURNEY_STAGES[active];
+	const currentTitle = t(`about.timeline.${current.key}.title`);
+	const currentText = t(`about.timeline.${current.key}.content`);
 
-	useEffect(() => setActive(copy.stages.length - 1), [language, copy.stages.length]);
+	useEffect(() => setActive(0), [language]);
 
 	return (
 		<section className="core-section journey-section" id="trajectory">
 			<SectionHeading kicker={copy.kicker} title={copy.title} body={copy.body} />
 			<div className="journey-console">
 				<div className="journey-rail" role="tablist" aria-label={language === "es" ? "Etapas de la trayectoria" : "Career stages"}>
-					{copy.stages.map((stage, index) => (
-						<button key={stage.year} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={active === index ? "active" : ""}>
-							<span className="rail-node" /><span className="rail-year">{stage.year}</span><span className="rail-title">{stage.title}</span>
+					{JOURNEY_STAGES.map((stage, index) => (
+						<button key={stage.key} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={active === index ? "active" : ""}>
+							<span className="rail-node" /><span className="rail-year">{stage.date[language]}</span><span className="rail-title">{t(`about.timeline.${stage.key}.title`)}</span>
 						</button>
 					))}
 				</div>
 				<div className="journey-display" role="tabpanel" aria-live="polite">
 					<div className="display-grid" aria-hidden="true" />
-					<div className="display-top"><span>MEMORY_LOG / {String(active + 1).padStart(2, "0")}</span><span>VERIFIED</span></div>
-					<strong className="display-year">{current.year}</strong>
-					<p className="display-code">{current.code}</p>
-					<h3>{current.title}</h3>
-					<p className="display-copy">{current.text}</p>
-					<div className="display-coordinates" aria-hidden="true"><span>4.7110° N</span><span>74.0721° W</span><span>CO / BOG</span></div>
+					<div className="display-top"><span>git log --career / {String(active + 1).padStart(2, "0")}</span><span>{JOURNEY_STAGES.length} commits</span></div>
+					<strong className="display-year">{String(active + 1).padStart(2, "0")}</strong>
+					<p className="display-date">{current.date[language]}</p>
+					<p className="display-code">{current.commit}</p>
+					<h3>{currentTitle}</h3>
+					<div className="display-copy"><TextWithLinks text={currentText} links={STORY_LINKS} /></div>
+					<div className="history-controls">
+						<button type="button" onClick={() => setActive((value) => Math.max(0, value - 1))} disabled={active === 0}>← {language === "es" ? "Anterior" : "Previous"}</button>
+						<span>{active + 1} / {JOURNEY_STAGES.length}</span>
+						<button type="button" onClick={() => setActive((value) => Math.min(JOURNEY_STAGES.length - 1, value + 1))} disabled={active === JOURNEY_STAGES.length - 1}>{language === "es" ? "Siguiente" : "Next"} →</button>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -462,18 +482,29 @@ function CapabilitiesSection() {
 		<section className="core-section capabilities-section" id="capabilities">
 			<SectionHeading kicker={copy.kicker} title={copy.title} body={copy.body} />
 			<div className="capability-interface">
-				<div className="capability-map" role="tablist" aria-label={language === "es" ? "Áreas de capacidad" : "Capability areas"}>
-					<div className="map-orbit orbit-one" aria-hidden="true" /><div className="map-orbit orbit-two" aria-hidden="true" />
-					<div className="map-core" aria-hidden="true"><span>AA</span><i /></div>
-					{copy.groups.map((group, index) => (
-						<button key={group.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`map-node node-${index + 1} ${active === index ? "active" : ""}`}>
-							<span>{group.index}</span>{group.title}
-						</button>
-					))}
+				<div className="stack-editor">
+					<div className="editor-titlebar"><span><i /><i /><i /></span><strong>andres@afaya: ~/portfolio</strong></div>
+					<div className="editor-tabs" role="tablist" aria-label={language === "es" ? "Áreas de experiencia" : "Experience areas"}>
+						{copy.groups.map((group, index) => (
+							<button key={group.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={active === index ? "active" : ""}>
+								<span>{group.index}</span>{group.file}
+							</button>
+						))}
+					</div>
+					<div className="source-code" aria-hidden="true">
+						<div><span>01</span><code><b>const</b> developer = {"{"}</code></div>
+						<div><span>02</span><code>&nbsp;&nbsp;focus: <em>"{selected.title}"</em>,</code></div>
+						<div><span>03</span><code>&nbsp;&nbsp;stack: [</code></div>
+						{selected.skills.map((skill, index) => <div key={skill}><span>{String(index + 4).padStart(2, "0")}</span><code>&nbsp;&nbsp;&nbsp;&nbsp;<em>"{skill}"</em>{index < selected.skills.length - 1 ? "," : ""}</code></div>)}
+						<div><span>{String(selected.skills.length + 4).padStart(2, "0")}</span><code>&nbsp;&nbsp;],</code></div>
+						<div><span>{String(selected.skills.length + 5).padStart(2, "0")}</span><code>&nbsp;&nbsp;learning: <b>true</b>,</code></div>
+						<div><span>{String(selected.skills.length + 6).padStart(2, "0")}</span><code>{"};"}<i /></code></div>
+					</div>
+					<div className="editor-status"><span>main*</span><span>UTF-8</span><span>{selected.file}</span></div>
 				</div>
 				<div className="capability-panel" role="tabpanel" aria-live="polite">
 					<div className="panel-number">/ {selected.index}</div>
-					<p className="system-kicker">ACTIVE MODULE</p>
+					<p className="system-kicker">{language === "es" ? "ARCHIVO ACTIVO" : "ACTIVE FILE"}</p>
 					<h3>{selected.title}</h3>
 					<p className="panel-description">{selected.description}</p>
 					<div className="skill-matrix">{selected.skills.map((skill, index) => <span key={skill}><i>{String(index + 1).padStart(2, "0")}</i>{skill}</span>)}</div>
@@ -523,7 +554,7 @@ function Footer() {
 				<a href="https://twitter.com/andresayaa" target="_blank" rel="noreferrer" aria-label="X"><TwitterX /></a>
 			</div>
 			<a className="back-top" href="#top">{copy.back}<span>↑</span></a>
-			<p>© {new Date().getFullYear()} · AFAYA SYSTEMS</p>
+			<p>© {new Date().getFullYear()} · AFAYA.COM.CO · NEXT.JS + THREE.JS</p>
 		</footer>
 	);
 }
@@ -541,7 +572,7 @@ export function DigitalExperience() {
 		<>
 			<div className={`boot-sequence ${booting ? "active" : "complete"}`} aria-hidden="true">
 				<div className="boot-mark">AA</div>
-				<p>AFAYA DIGITAL CORE</p>
+				<p>&gt; npm run portfolio</p>
 				<div className="boot-line"><span /></div>
 			</div>
 			<div ref={cursorRef} className="cursor-aura" aria-hidden="true" />

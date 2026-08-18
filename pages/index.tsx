@@ -14,14 +14,14 @@ export default function Home() {
 				<title>Andres Aya — Software Engineer & Product Builder</title>
 				<meta name="description" content={description} />
 				<meta name="theme-color" content="#050509" />
-				<meta property="og:title" content="Andres Aya — Digital Core" />
+				<meta property="og:title" content="Andres Aya — Software Engineer & Fullstack Developer" />
 				<meta property="og:description" content={description} />
 				<meta property="og:type" content="website" />
 				<meta property="og:url" content="https://afaya.com.co" />
-				<meta property="og:image" content="https://afaya.com.co/og.png" />
-				<meta property="og:image:alt" content="Andres Aya — Software Engineer, Product Builder and Digital Core" />
+				<meta property="og:image" content="https://afaya.com.co/og-code.png" />
+				<meta property="og:image:alt" content="Andres Aya — Software Engineer and Fullstack Developer" />
 				<meta name="twitter:card" content="summary_large_image" />
-				<meta name="twitter:image" content="https://afaya.com.co/og.png" />
+				<meta name="twitter:image" content="https://afaya.com.co/og-code.png" />
 			</Head>
 			<DigitalExperience />
 		</>
