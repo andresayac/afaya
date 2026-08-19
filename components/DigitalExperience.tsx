@@ -10,7 +10,6 @@ import { TextWithLinks } from "./TextWithLinks";
 const COPY = {
 	es: {
 		nav: { projects: "Proyectos", trajectory: "Historia", capabilities: "Perfil", contact: "Contacto" },
-		headerStatus: "Disponible para proyectos selectos",
 		headerCta: "Hablemos",
 		hero: {
 			eyebrow: "ANDRES AYA · SOFTWARE ENGINEER · BOGOTÁ",
@@ -83,7 +82,6 @@ const COPY = {
 	},
 	en: {
 		nav: { projects: "Projects", trajectory: "Story", capabilities: "Profile", contact: "Contact" },
-		headerStatus: "Available for selected projects",
 		headerCta: "Let's talk",
 		hero: {
 			eyebrow: "ANDRES AYA · SOFTWARE ENGINEER · BOGOTÁ",
@@ -261,10 +259,6 @@ function Header({ activeSection }: { activeSection: string }) {
 		<>
 			<a className="skip-link" href="#main-content">{language === "es" ? "Saltar al contenido" : "Skip to content"}</a>
 			<header className="core-header">
-				<a className="core-logo" href="#top" aria-label={language === "es" ? "Andres Aya — inicio" : "Andres Aya — home"}>
-					<span className="logo-mark">AA</span>
-					<span className="logo-system"><i /> {copy.headerStatus}</span>
-				</a>
 				<nav className="desktop-nav" aria-label={language === "es" ? "Principal" : "Primary"}>
 					{links.map((link) => (
 						<a key={link.id} href={link.href} aria-current={!link.page && activeSection === link.id ? "location" : undefined} className={!link.page && activeSection === link.id ? "active" : ""}>

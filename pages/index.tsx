@@ -37,7 +37,6 @@ export default function Home() {
 				<title>{title}</title>
 				<meta name="description" content={description} />
 				<meta name="robots" content="index, follow, max-image-preview:large" />
-				<meta name="theme-color" content="#06080d" />
 				<link rel="canonical" href={canonical} />
 				<link rel="alternate" hrefLang="es" href="https://afaya.com.co/" />
 				<link rel="alternate" hrefLang="en" href="https://afaya.com.co/en/" />
