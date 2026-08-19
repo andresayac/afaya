@@ -266,7 +266,7 @@ export async function createHeroRenderer(options: HeroRendererOptions): Promise<
 		const dt = lastTime === 0 ? 1 / 60 : Math.min((now - lastTime) / 1000, 0.05);
 		lastTime = now;
 		elapsed += dt;
-		reveal = Math.min(1, reveal + dt / 1.1);
+		reveal = Math.min(1, reveal + dt / 0.8);
 		smoothPointerX += (pointerX - smoothPointerX) * Math.min(1, dt * 4);
 		smoothPointerY += (pointerY - smoothPointerY) * Math.min(1, dt * 4);
 

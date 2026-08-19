@@ -125,8 +125,8 @@ fn main(@builtin(global_invocation_id) gid : vec3<u32>) {
 	// travels through the cloud as a wave instead of snapping all at once.
 	let stagger = fract(p.seed * 7.13) * 0.17;
 	let progress = clamp((clamp(u.progress, 0.0, 1.0) - stagger) / (1.0 - 0.17), 0.0, 1.0);
-	let disperse = smoothstep(0.20, 0.56, progress);
-	let assemble = smoothstep(0.54, 0.94, progress);
+	let disperse = smoothstep(0.34, 0.64, progress);
+	let assemble = smoothstep(0.62, 0.95, progress);
 	let chaos = disperse * (1.0 - assemble);
 
 	// Phase 1: the portrait, breathing, nudged by the pointer.

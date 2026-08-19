@@ -14,7 +14,7 @@ de Andres se desintegra en partículas y se reensambla en la arquitectura de sof
 | Tema | Decisión |
 |---|---|
 | Metáfora | Retrato → enjambre → estructura en capas |
-| Scroll | Escenario pegado (`sticky`) de ~3 alturas de viewport |
+| Scroll | Escenario pegado (`sticky`) de 380vh (320vh en móvil) |
 | Paleta | Tokens `--dc-*` del tema oscuro reescritos; tema claro intacto |
 | Fallback | Hero estático neón en CSS (sin WebGPU y con `prefers-reduced-motion`) |
 | Retrato | Sin marco: la foto **es** la animación |
@@ -72,9 +72,12 @@ se pueden probar sin GPU; `renderer.ts` solo consume esos arrays.
 
 | p | Estado |
 |---|---|
-| 0.00–0.30 | Retrato legible, respiración sutil, color de la foto |
-| 0.30–0.62 | Disgregación: ruido curl, colores viran a cyan/magenta |
-| 0.62–1.00 | Ensamblado: el grafo de 4 capas se arma, aparecen las etiquetas |
+| 0.00–0.34 | Retrato legible, respiración sutil, color de la foto |
+| 0.34–0.64 | Disgregación: ruido curl, colores viran a cyan/magenta |
+| 0.62–0.95 | Ensamblado: el grafo de 4 capas se arma, aparecen las etiquetas |
+
+Con 380vh de escenario, la primera fase ocupa ~850 px de scroll en un viewport de
+900 px: casi una pantalla entera antes de que la cara empiece a soltarse.
 
 Cada partícula tiene un desfase `hash(i) * 0.18` para que la transición sea una ola y no
 un corte.

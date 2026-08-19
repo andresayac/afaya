@@ -44,15 +44,15 @@ export function HeroStage({ copy }: { copy: HeroCopy }) {
 			const progress = Math.min(1, Math.max(0, -rect.top / travel));
 			controls.current?.setProgress(progress);
 
-			const intro = 1 - ramp(progress, 0.02, 0.24);
-			const outro = ramp(progress, 0.7, 0.92);
+			const intro = 1 - ramp(progress, 0.16, 0.38);
+			const outro = ramp(progress, 0.76, 0.95);
 			sticky.style.setProperty("--hero-progress", progress.toFixed(4));
 			sticky.style.setProperty("--hero-intro", intro.toFixed(4));
 			sticky.style.setProperty("--hero-intro-shift", `${((1 - intro) * -48).toFixed(1)}px`);
 			sticky.style.setProperty("--hero-outro", outro.toFixed(4));
 			sticky.style.setProperty("--hero-outro-shift", `${((1 - outro) * 32).toFixed(1)}px`);
 			sticky.style.setProperty("--hero-hint", (1 - ramp(progress, 0, 0.1)).toFixed(4));
-			sticky.dataset.phase = progress < 0.24 ? "intro" : progress < 0.7 ? "mid" : "outro";
+			sticky.dataset.phase = progress < 0.38 ? "intro" : progress < 0.76 ? "mid" : "outro";
 		};
 		const schedule = () => {
 			if (!frame) frame = requestAnimationFrame(update);
