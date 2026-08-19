@@ -16,7 +16,7 @@ de Andres se desintegra en partículas y se reensambla en la arquitectura de sof
 | Metáfora | Retrato → enjambre → estructura en capas |
 | Scroll | Escenario pegado (`sticky`) de 380vh (320vh en móvil) |
 | Paleta | Tokens `--dc-*` del tema oscuro reescritos; tema claro intacto |
-| Fallback | Hero estático neón en CSS (sin WebGPU y con `prefers-reduced-motion`) |
+| Fallback | Canvas 2D con la misma coreografía; hero estático solo si tampoco hay canvas o el visitante pide menos movimiento |
 | Retrato | Sin marco: la foto **es** la animación |
 | Resto del sitio | Micro-animaciones CSS + reveal por `IntersectionObserver` |
 | Dependencias | Ninguna nueva. WGSL propio, ~0 KB de librerías |
@@ -42,23 +42,31 @@ romper las 2179 líneas de `digital-core.scss`.
 ```
 components/hero/
   HeroStage.tsx        escenario sticky: canvas + copia + estado final
-  HeroStatic.tsx       fallback sin GPU (markup que también renderiza el SSR)
-  useHeroProgress.ts   scroll → progreso 0..1 (rAF, pasivo)
-  gpu/
-    renderer.ts        init de dispositivo, buffers, pipelines, bucle de frame
+  HeroScene.tsx        elige renderer: WebGPU → canvas 2D → estático
+  HeroStatic.tsx       hero sin animación (markup que también renderiza el SSR)
+  types.ts             copia, controles y el contrato HeroRenderer
+  scene/
     portrait.ts        muestreo del retrato → posiciones + colores por partícula
-    structure.ts       grafo de 4 capas (Frontend/Backend/Sistemas/IA) → objetivos
+    structure.ts       grafo de 4 capas (Sistemas/Backend/Frontend/IA) → objetivos
+    math.ts            mat4 y PRNG determinista
+  gpu/
+    renderer.ts        dispositivo, buffers, pipelines, bucle de frame
     shaders.ts         WGSL: compute de simulación, render de puntos, bloom
+  canvas2d/
+    renderer.ts        misma coreografía en JS, ~5k partículas, sprites aditivos
 ```
 
-Cada módulo es aislable: `portrait.ts` y `structure.ts` producen `Float32Array` puros y
-se pueden probar sin GPU; `renderer.ts` solo consume esos arrays.
+`scene/` no sabe de GPU: produce `Float32Array` puros que consumen los dos renderers, así
+que la coreografía se define una sola vez. Ambos cumplen el mismo contrato `HeroRenderer`,
+y `HeroScene` los prueba en orden.
 
 ### Flujo de datos
 
 1. `HeroStage` monta → comprueba `navigator.gpu` y `prefers-reduced-motion`.
-2. Sin soporte → queda `HeroStatic` (ya presente en el HTML exportado). Con soporte →
-   importa `renderer.ts` dinámicamente (fuera del bundle inicial).
+2. Con movimiento reducido queda `HeroStatic` (ya presente en el HTML exportado). Si no,
+   `HeroScene` importa dinámicamente el renderer WebGPU; si no hay adaptador, importa el
+   de canvas 2D; si tampoco, vuelve al estático. Cada renderer tiene su propio `<canvas>`
+   porque un canvas conserva para siempre el primer contexto que se le pide.
 3. `portrait.ts` descarga `/afaya-portrait.jpg`, lo dibuja en un canvas 2D de 320×320 y
    hace muestreo por importancia según luminancia: N posiciones + N colores.
 4. `structure.ts` genera nodos y aristas del grafo; cada partícula recibe un objetivo
@@ -84,7 +92,9 @@ un corte.
 
 ## Rendimiento
 
-- 160 000 partículas en escritorio, 60 000 en pantallas < 900 px.
+- WebGPU: 160 000 partículas en escritorio, 60 000 en pantallas < 900 px, 24 000 si el
+  adaptador es software.
+- Canvas 2D: 4 800 y 2 400. Medido a >90 fps en escritorio.
 - `devicePixelRatio` limitado a 1.75.
 - El bucle se detiene cuando el escenario sale del viewport (`IntersectionObserver`).
 - Sin GPU trabajando en el resto de la página: el canvas solo vive en el hero.

@@ -1,25 +1,9 @@
-import { lookAt, mulberry32, multiply, perspective } from "./math";
-import { samplePortrait } from "./portrait";
+import { lookAt, mulberry32, multiply, perspective } from "../scene/math";
+import { samplePortrait } from "../scene/portrait";
+import { buildStructure } from "../scene/structure";
+import { PORTRAIT_PLANE, type HeroRenderer, type HeroRendererOptions } from "../types";
 import { BLUR_WGSL, BRIGHT_WGSL, COMPOSITE_WGSL, POINTS_WGSL, SIMULATION_WGSL } from "./shaders";
-import { buildStructure } from "./structure";
 
-export type HeroRendererOptions = {
-	canvas: HTMLCanvasElement;
-	portraitUrl: string;
-	particleCount: number;
-	/** Called if the GPU goes away after a successful start, so the UI can fall back. */
-	onDeviceLost?: () => void;
-};
-
-export type HeroRenderer = {
-	setProgress: (progress: number) => void;
-	setPointer: (x: number, y: number) => void;
-	start: () => void;
-	stop: () => void;
-	destroy: () => void;
-};
-
-const PORTRAIT_PLANE = 3.4;
 const FLOATS_PER_SOURCE = 12;
 const FLOATS_PER_PARTICLE = 12;
 const UNIFORM_FLOATS = 28;

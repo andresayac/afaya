@@ -1,0 +1,12 @@
+[     125ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/1yi7_react-dom_1papa4l._.js:15093
+[     162ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/1s7x_next_dist_1mdm924._.js:756
+[     281ms] [INFO] hero: WebGPU unavailable, using the canvas 2D scene — TypeError: Cannot read properties of undefined (reading 'requestAdapter')
+    at requestAnyAdapter (http://localhost:3000/_next/static/chunks/components_hero_1_v_6fb._.js:64:32)
+    at createHeroRenderer (http://localhost:3000/_next/static/chunks/components_hero_1_v_6fb._.js:77:27)
+    at HeroScene.useEffect.build (http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__1klqj-9._.js:2524:45)
+    at async HeroScene.useEffect (http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__1klqj-9._.js:2553:35) @ http://localhost:3000/_next/static/chunks/1s7x_next_dist_1mdm924._.js:756
+[     282ms] [INFO] hero: WebGPU unavailable, using the canvas 2D scene — TypeError: Cannot read properties of undefined (reading 'requestAdapter')
+    at requestAnyAdapter (http://localhost:3000/_next/static/chunks/components_hero_1_v_6fb._.js:64:32)
+    at createHeroRenderer (http://localhost:3000/_next/static/chunks/components_hero_1_v_6fb._.js:77:27)
+    at HeroScene.useEffect.build (http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__1klqj-9._.js:2524:45)
+    at async HeroScene.useEffect (http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__1klqj-9._.js:2553:35) @ http://localhost:3000/_next/static/chunks/1s7x_next_dist_1mdm924._.js:756
