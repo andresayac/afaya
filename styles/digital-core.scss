@@ -2030,7 +2030,7 @@
 
 	article {
 		display: flex;
-		min-height: 520px;
+		min-height: 430px;
 		flex-direction: column;
 		padding: 1.5rem;
 		border: 1px solid var(--dc-border);
@@ -2038,9 +2038,8 @@
 		background: color-mix(in srgb, var(--dc-surface-strong) 92%, transparent);
 		transition: transform 0.24s ease, border-color 0.24s ease;
 		&:hover { transform: translateY(-5px); border-color: var(--dc-border-strong); }
-		> p { margin-top: 2rem; color: var(--dc-cyan); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; }
-		h3 { margin-top: 0.7rem; font-size: clamp(2.5rem, 4vw, 4.4rem); font-weight: 900; letter-spacing: -0.07em; line-height: 0.95; }
-		> span { margin-top: 1.2rem; color: var(--dc-muted); font-size: 0.9rem; line-height: 1.7; }
+		> p { margin-top: 1.6rem; color: var(--dc-cyan); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; }
+		.projects-index-description { max-width: 360px; margin-top: 0.9rem; color: var(--dc-text); font-size: clamp(1.25rem, 1.8vw, 1.65rem); font-weight: 750; letter-spacing: -0.035em; line-height: 1.35; }
 		> div:last-child { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1rem; margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--dc-border); }
 		> div:last-child a { color: var(--dc-muted); font-size: 0.72rem; font-weight: 800; }
 		> div:last-child a:first-child { color: var(--dc-text); }
@@ -2052,7 +2051,7 @@
 .projects-index-mark {
 	display: grid;
 	place-items: center;
-	min-height: 160px;
+	min-height: 150px;
 	padding: 2rem;
 	border-radius: 15px;
 	background: radial-gradient(circle, color-mix(in srgb, var(--dc-cyan) 10%, transparent), transparent 70%);
@@ -2090,7 +2089,7 @@
 
 @media (max-width: 980px) {
 	.projects-index-grid { grid-template-columns: 1fr; }
-	.projects-index-grid article { min-height: 440px; }
+	.projects-index-grid article { min-height: 390px; }
 	.projects-index-list { grid-template-columns: 1fr; }
 }
 
@@ -2101,7 +2100,7 @@
 	.projects-index-selected,
 	.projects-index-lab { padding: 5rem 1rem; }
 	.projects-index-grid { margin-top: 2.7rem; }
-	.projects-index-grid article { min-height: 420px; padding: 1.1rem; border-radius: 18px; }
+	.projects-index-grid article { min-height: 370px; padding: 1.1rem; border-radius: 18px; }
 	.projects-index-mark { min-height: 135px; }
 	.projects-index-list { margin-top: 2.7rem; }
 }

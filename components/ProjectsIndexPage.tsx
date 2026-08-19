@@ -88,11 +88,11 @@ export function ProjectsIndexPage() {
 					<div className="projects-index-heading"><span>01</span><h2 id="selected-projects-title">{copy.selected}</h2></div>
 					<div className="projects-index-grid">
 						{CASE_STUDIES.map((study) => (
-							<article key={study.slug}>
+							<article key={study.slug} aria-labelledby={`selected-${study.slug}`}>
+								<h3 className="sr-only" id={`selected-${study.slug}`}>{study.name}</h3>
 								<div className={`projects-index-mark ${study.slug}`}><ProjectMark id={study.slug} /></div>
 								<p>{study.category[language]}</p>
-								<h3>{study.name}</h3>
-								<span>{study.headline[language]}</span>
+								<strong className="projects-index-description">{study.headline[language]}</strong>
 								<div><a href={`${prefix}/projects/${study.slug}/`}>{copy.case} <i aria-hidden="true">↗</i></a><a href={study.href} target="_blank" rel="noreferrer">{copy.open}</a></div>
 							</article>
 						))}
