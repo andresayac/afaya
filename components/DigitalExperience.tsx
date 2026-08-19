@@ -364,10 +364,8 @@ function ProjectVisual({ project }: { project: Project }) {
 	const { language } = useLanguage();
 	if (project.logo === "whatsper") {
 		return (
-			<div className="visual-logo visual-logo--whatsper">
-				<div className="whatsper-logo-panel">
-					<WhatsperLogo className="whatsper-logo" />
-				</div>
+			<div className="visual-logo">
+				<WhatsperLogo className="whatsper-logo" />
 				<span>MESSAGING / SAAS</span>
 			</div>
 		);
