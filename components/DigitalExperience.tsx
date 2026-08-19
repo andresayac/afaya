@@ -4,6 +4,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { useTheme } from "../contexts/ThemeContext";
 import { JOURNEY_COPY } from "../data/journey";
 import { GitHub, LinkedIn, TwitterX } from "./images";
+import { ProjectMark } from "./ProjectMark";
 import { TextWithLinks } from "./TextWithLinks";
 
 const COPY = {
@@ -33,6 +34,13 @@ const COPY = {
 			{ value: "04", label: "áreas conectadas", detail: "Frontend, backend, infraestructura e inteligencia artificial." },
 			{ value: "01", label: "forma de trabajar", detail: "Entender primero, construir con intención y cuidar el detalle." },
 		],
+		popular: {
+			kicker: "SELECCIÓN / 03",
+			title: "Proyectos más populares",
+			body: "Una muestra breve de productos y herramientas que han encontrado usuarios, comunidad y vida propia.",
+			all: "Ver todos los proyectos",
+			types: ["Mensajería · SaaS", "Monitoreo · Automatización", "Voz · Open source"],
+		},
 		journey: {
 			kicker: "01 / MI HISTORIA",
 			title: "Antes del código hubo curiosidad. Después, una historia propia.",
@@ -99,6 +107,13 @@ const COPY = {
 			{ value: "04", label: "connected fields", detail: "Frontend, backend, infrastructure and artificial intelligence." },
 			{ value: "01", label: "way of working", detail: "Understand first, build with intent and care for the details." },
 		],
+		popular: {
+			kicker: "SELECTED / 03",
+			title: "Most popular projects",
+			body: "A brief selection of products and tools that have found users, community and a life of their own.",
+			all: "View all projects",
+			types: ["Messaging · SaaS", "Monitoring · Automation", "Voice · Open source"],
+		},
 		journey: {
 			kicker: "01 / MY STORY",
 			title: "Before code there was curiosity. Then, a story of my own.",
@@ -344,6 +359,39 @@ function Metrics() {
 	);
 }
 
+const POPULAR_PROJECTS = [
+	{ id: "whatsper", name: "Whatsper" },
+	{ id: "notiauto", name: "NotiAuto" },
+	{ id: "edge-tts", name: "Edge TTS" },
+] as const;
+
+function PopularProjects() {
+	const { language } = useLanguage();
+	const copy = COPY[language].popular;
+	const prefix = language === "en" ? "/en" : "";
+
+	return (
+		<section className="popular-projects" aria-labelledby="popular-projects-title">
+			<div className="popular-projects-intro">
+				<p className="system-kicker">{copy.kicker}</p>
+				<h2 id="popular-projects-title">{copy.title}</h2>
+				<p>{copy.body}</p>
+			</div>
+			<div className="popular-projects-rail">
+				{POPULAR_PROJECTS.map((project, index) => (
+					<a key={project.id} href={`${prefix}/projects/${project.id}/`} aria-label={`${project.name} — ${copy.types[index]}`}>
+						<span>0{index + 1}</span>
+						<div className={project.id}><ProjectMark id={project.id} /></div>
+						<small>{copy.types[index]}</small>
+						<i aria-hidden="true">↗</i>
+					</a>
+				))}
+			</div>
+			<a className="popular-projects-all" href={`${prefix}/projects/`}>{copy.all}<ArrowIcon /></a>
+		</section>
+	);
+}
+
 function SectionHeading({ id, kicker, title, body }: { id: string; kicker: string; title: string; body: string }) {
 	return (
 		<header className="section-intro">
@@ -555,6 +603,7 @@ export function DigitalExperience() {
 			<main className="digital-core" id="main-content">
 				<Hero />
 				<Metrics />
+				<PopularProjects />
 				<JourneySection />
 				<CapabilitiesSection />
 				<ContactSection />

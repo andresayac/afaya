@@ -670,6 +670,79 @@
 	}
 }
 
+.popular-projects {
+	position: relative;
+	z-index: 3;
+	display: grid;
+	grid-template-columns: minmax(220px, 0.72fr) minmax(520px, 1.55fr) auto;
+	align-items: stretch;
+	width: min(calc(100% - 4rem), var(--container));
+	margin: 1.25rem auto 0;
+	overflow: hidden;
+	border: 1px solid var(--dc-border);
+	border-radius: 20px;
+	background: color-mix(in srgb, var(--dc-surface-strong) 88%, transparent);
+	box-shadow: 0 20px 65px rgba(0, 0, 0, 0.08);
+	backdrop-filter: blur(22px);
+}
+
+.popular-projects-intro {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 1.5rem;
+	border-right: 1px solid var(--dc-border);
+
+	.system-kicker { font-size: 0.64rem; }
+	h2 { margin-top: 0.9rem; font-size: clamp(1.45rem, 2.2vw, 2.15rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+	> p:last-child { margin-top: 0.8rem; color: var(--dc-muted); font-size: 0.72rem; line-height: 1.55; }
+}
+
+.popular-projects-rail {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+
+	a {
+		position: relative;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		align-items: center;
+		min-width: 0;
+		min-height: 178px;
+		padding: 1.15rem;
+		border-right: 1px solid var(--dc-border);
+		transition: background 0.2s ease;
+
+		&:hover { background: color-mix(in srgb, var(--dc-text) 5%, transparent); }
+		> span { color: var(--dc-faint); font: 700 0.62rem/1 monospace; }
+		> div { display: grid; place-items: center; min-height: 62px; padding: 0.65rem; }
+		svg,
+		img { display: block; width: 100%; max-width: 135px; max-height: 38px; color: var(--dc-text); object-fit: contain; }
+		small { color: var(--dc-faint); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; text-align: center; }
+		> i { position: absolute; top: 1rem; right: 1rem; color: var(--dc-cyan); font-size: 0.8rem; font-style: normal; opacity: 0; transform: translate(-3px, 3px); transition: opacity 0.2s ease, transform 0.2s ease; }
+		&:hover > i { opacity: 1; transform: translate(0); }
+	}
+}
+
+.popular-projects-all {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.7rem;
+	width: 150px;
+	padding: 1.2rem;
+	background: color-mix(in srgb, var(--dc-violet) 10%, transparent);
+	color: var(--dc-text);
+	font-size: 0.72rem;
+	font-weight: 800;
+	line-height: 1.35;
+	text-align: center;
+	transition: background 0.2s ease;
+
+	span { color: var(--dc-cyan); font-size: 0.9rem; }
+	&:hover { background: color-mix(in srgb, var(--dc-violet) 18%, transparent); }
+}
+
 .core-section {
 	position: relative;
 	width: min(100%, 1440px);
@@ -1430,6 +1503,10 @@
 	.core-metrics { grid-template-columns: 1fr 1fr; }
 	.core-metrics .metric:nth-child(2)::after { display: none; }
 	.core-metrics .metric:nth-child(-n + 2)::before { content: ""; position: absolute; left: 1.3rem; right: 1.3rem; bottom: 0; height: 1px; background: var(--dc-border); }
+	.popular-projects { grid-template-columns: 1fr; }
+	.popular-projects-intro { border-right: 0; border-bottom: 1px solid var(--dc-border); }
+	.popular-projects-rail a:last-child { border-right: 0; }
+	.popular-projects-all { width: 100%; min-height: 58px; border-top: 1px solid var(--dc-border); }
 	.section-intro .section-title-row { grid-template-columns: 1fr; gap: 1.2rem; }
 	.section-intro .section-title-row p { max-width: 680px; }
 	.archive-header { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -1486,6 +1563,13 @@
 	.core-metrics .metric { min-height: 178px; padding: 1.15rem; }
 	.core-metrics .metric > strong { font-size: 2.3rem; }
 	.core-metrics .metric div p { font-size: 0.68rem; }
+	.popular-projects { width: calc(100% - 2rem); border-radius: 16px; }
+	.popular-projects-intro { padding: 1.25rem; }
+	.popular-projects-rail { grid-template-columns: 1fr; }
+	.popular-projects-rail a { grid-template-columns: auto minmax(100px, 1fr) auto; grid-template-rows: 1fr; min-height: 104px; padding: 0.9rem 1rem; border-right: 0; border-bottom: 1px solid var(--dc-border); }
+	.popular-projects-rail a > div { min-height: 48px; }
+	.popular-projects-rail a small { text-align: right; }
+	.popular-projects-rail a > i { display: none; }
 	.core-section { padding: 6rem 1rem; }
 	.section-intro { margin-bottom: 2.7rem; }
 	.section-intro .section-title-row { margin-top: 1.1rem; }
