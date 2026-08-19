@@ -12,7 +12,7 @@ export interface Project {
 	/** Screenshot image path in /public (optional) */
 	image?: string;
 	/** Use a logo component instead of a screenshot */
-	logo?: "whatsper" | "notiauto";
+	logo?: "whatsper" | "notiauto" | "edge-tts";
 	/** Tech stack tags */
 	tags: string[];
 	/** GitHub stars (optional) */
@@ -76,7 +76,7 @@ export const projects: Project[] = [
 		},
 		href: "https://github.com/andresayac/edge-tts",
 		repo: "https://github.com/andresayac/edge-tts",
-		image: "/edge_tts.png",
+		logo: "edge-tts",
 		tags: ["TypeScript", "TTS", "npm"],
 		stars: 142,
 		forks: 18,

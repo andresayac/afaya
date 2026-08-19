@@ -6,6 +6,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import { projects, Project } from "../data/projects";
 import { useScramble } from "../hooks/useScramble";
 import { GitHub, LinkedIn, TwitterX } from "./images";
+import { EdgeTtsLogo } from "./icons/EdgeTtsLogo";
 import { NotiAutoLogo } from "./icons/NotiAutoLogo";
 import { WhatsperLogo } from "./icons/WhatsperLogo";
 import { TextWithLinks } from "./TextWithLinks";
@@ -375,6 +376,14 @@ function ProjectVisual({ project }: { project: Project }) {
 			<div className="visual-logo">
 				<NotiAutoLogo className="notiauto-logo" />
 				<span>MONITORING / AUTOMATION</span>
+			</div>
+		);
+	}
+	if (project.logo === "edge-tts") {
+		return (
+			<div className="visual-logo">
+				<EdgeTtsLogo className="edge-tts-logo" />
+				<span>VOICE / TYPESCRIPT</span>
 			</div>
 		);
 	}

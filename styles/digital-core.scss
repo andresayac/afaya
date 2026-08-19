@@ -756,6 +756,21 @@
 		color: #fff;
 
 		.notiauto-logo { width: min(75%, 390px); height: auto; }
+		.edge-tts-logo {
+			width: min(76%, 440px);
+			height: auto;
+			filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.18));
+			transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		.edge-tts-wave {
+			animation: edge-tts-wave 1.8s ease-in-out infinite;
+			transform-box: fill-box;
+			transform-origin: center;
+
+			&--2 { animation-delay: -0.32s; }
+			&--3 { animation-delay: -0.68s; }
+			&--4 { animation-delay: -0.94s; }
+		}
 		.whatsper-logo {
 			display: block;
 			width: min(75%, 420px);
@@ -768,6 +783,10 @@
 
 	&:hover .whatsper-logo {
 		opacity: 0.92;
+		transform: scale(1.035);
+	}
+
+	&:hover .edge-tts-logo {
 		transform: scale(1.035);
 	}
 
@@ -1669,6 +1688,11 @@
 	50% { opacity: 0; }
 }
 
+@keyframes edge-tts-wave {
+	0%, 100% { transform: scaleY(0.78); opacity: 0.72; }
+	50% { transform: scaleY(1); opacity: 1; }
+}
+
 @media (max-width: 1100px) {
 	.core-header {
 		grid-template-columns: 1fr auto;
@@ -1968,6 +1992,7 @@
 	.map-orbit,
 	.map-core i,
 	.source-code code i,
+	.edge-tts-wave,
 	.availability i,
 	.scroll-instruction i::after {
 		animation: none !important;
