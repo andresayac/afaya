@@ -63,12 +63,37 @@ function buildParticleData(count: number, portraitPoints: Float32Array, portrait
 	return data;
 }
 
+/**
+ * Some Windows setups (hybrid graphics, remote sessions, embedded webviews) hand back
+ * null for a high-performance adapter but happily give a default one, so ask three ways
+ * before giving up. A software adapter still counts — it just gets fewer particles.
+ */
+async function requestAnyAdapter(): Promise<GPUAdapter | null> {
+	return (
+		(await navigator.gpu.requestAdapter()) ??
+		(await navigator.gpu.requestAdapter({ powerPreference: "high-performance" })) ??
+		(await navigator.gpu.requestAdapter({ forceFallbackAdapter: true }))
+	);
+}
+
+function isSoftwareAdapter(adapter: GPUAdapter): boolean {
+	const info = adapter.info as (GPUAdapterInfo & { isFallbackAdapter?: boolean }) | undefined;
+	return info?.isFallbackAdapter ?? false;
+}
+
 export async function createHeroRenderer(options: HeroRendererOptions): Promise<HeroRenderer> {
-	const { canvas, portraitUrl, particleCount, onDeviceLost } = options;
+	const { canvas, portraitUrl, onDeviceLost } = options;
 	if (!isWebGpuAvailable()) throw new Error("WebGPU unavailable");
 
-	const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-	if (!adapter) throw new Error("No WebGPU adapter");
+	const adapter = await requestAnyAdapter();
+	if (!adapter) {
+		throw new Error(
+			"No WebGPU adapter. The browser exposes navigator.gpu but no GPU is reachable — " +
+				"usually hardware acceleration is off, or this is an embedded webview. Check chrome://gpu.",
+		);
+	}
+	// A software adapter would crawl at full density.
+	const particleCount = isSoftwareAdapter(adapter) ? Math.min(options.particleCount, 24_000) : options.particleCount;
 	const device = await adapter.requestDevice();
 	const context = canvas.getContext("webgpu");
 	if (!context) throw new Error("No WebGPU context");
