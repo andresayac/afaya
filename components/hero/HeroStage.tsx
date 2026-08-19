@@ -30,6 +30,18 @@ export function HeroStage({ copy }: { copy: HeroCopy }) {
 		controls.current = scene;
 	}, []);
 
+	// The stage is 380vh tall but the server sends a one-screen hero, so a restored scroll
+	// position would drop the visitor into the middle of the animation on reload.
+	useEffect(() => {
+		if (!enabled || window.location.hash) return;
+		if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+		window.scrollTo(0, 0);
+		return () => {
+			// Other pages keep the browser's own restore behaviour.
+			if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+		};
+	}, [enabled]);
+
 	useEffect(() => {
 		if (!enabled) return;
 		const stage = stageRef.current;

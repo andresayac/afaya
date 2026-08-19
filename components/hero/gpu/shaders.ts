@@ -27,7 +27,7 @@ struct Uniforms {
 	exposure : f32,
 	bloomStrength : f32,
 	reveal : f32,
-	pad0 : f32,
+	intro : f32,
 };
 
 struct Particle {
@@ -146,7 +146,9 @@ fn main(@builtin(global_invocation_id) gid : vec3<u32>) {
 	var destination = mix(portrait, swarm, disperse);
 	destination = mix(destination, src.structure.xyz, assemble);
 
-	let stiffness = mix(6.5, 15.0, assemble) + 5.0 * (1.0 - disperse);
+	// The first seconds after load are a soft landing: a weak spring lets the cloud
+	// drift into the face slowly enough to watch it happen.
+	let stiffness = (mix(6.5, 15.0, assemble) + 5.0 * (1.0 - disperse)) * mix(0.2, 1.0, u.intro);
 	var velocity = p.velocity + (destination - p.position) * stiffness * dt;
 	velocity += curlNoise(p.position * 0.4 + vec3<f32>(0.0, 0.0, u.time * 0.13)) * (chaos * 8.5 + 0.35) * dt;
 	velocity *= exp(-mix(3.2, 5.6, assemble) * dt);

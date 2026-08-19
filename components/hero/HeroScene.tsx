@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { HeroControls } from "./types";
 import type { HeroRenderer } from "./gpu/renderer";
@@ -14,6 +15,7 @@ const MOBILE_PARTICLES = 60_000;
 /** Owns the WebGPU renderer lifecycle. Falls back silently: the static hero stays behind it. */
 export function HeroScene({ onReady, onFallback }: HeroSceneProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const posterRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -48,6 +50,7 @@ export function HeroScene({ onReady, onFallback }: HeroSceneProps) {
 				}
 				onReady({ setProgress: renderer.setProgress, setPointer: renderer.setPointer });
 				canvas.dataset.ready = "true";
+				if (posterRef.current) posterRef.current.dataset.done = "true";
 
 				// Only burn GPU while the stage is on screen.
 				observer = new IntersectionObserver(
@@ -76,5 +79,13 @@ export function HeroScene({ onReady, onFallback }: HeroSceneProps) {
 		};
 	}, [onReady, onFallback]);
 
-	return <canvas className="hero-canvas" ref={canvasRef} aria-hidden="true" />;
+	return (
+		<>
+			{/* Placeholder while the GPU warms up, so the stage is never an empty box. */}
+			<div className="hero-poster" ref={posterRef} aria-hidden="true">
+				<Image src="/afaya-portrait.jpg" alt="" fill priority sizes="(max-width: 900px) 100vw, 60vw" />
+			</div>
+			<canvas className="hero-canvas" ref={canvasRef} aria-hidden="true" />
+		</>
+	);
 }

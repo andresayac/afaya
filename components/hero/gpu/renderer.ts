@@ -47,7 +47,7 @@ function buildParticleData(count: number, portraitPoints: Float32Array, portrait
 	const random = mulberry32(0xc0ffee);
 	for (let i = 0; i < count; i += 1) {
 		const particle = i * FLOATS_PER_PARTICLE;
-		const scatter = 1.1 + random() * 1.9;
+		const scatter = 1.9 + random() * 3.1;
 		const theta = random() * Math.PI * 2;
 		const phi = Math.acos(2 * random() - 1);
 		data[particle] = portraitPoints[i * 4] + Math.sin(phi) * Math.cos(theta) * scatter;
@@ -76,15 +76,20 @@ export async function createHeroRenderer(options: HeroRendererOptions): Promise<
 	const canvasFormat = navigator.gpu.getPreferredCanvasFormat();
 	context.configure({ device, format: canvasFormat, alphaMode: "opaque" });
 
-	const [portrait, structure] = await Promise.all([
-		samplePortrait(portraitUrl, particleCount, PORTRAIT_PLANE),
-		Promise.resolve(buildStructure(particleCount)),
-	]);
+	// Building 160k particles is a few hundred milliseconds of arithmetic. Yield between
+	// stages so the browser can paint the page instead of freezing on load.
+	const yieldToBrowser = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+	const portrait = await samplePortrait(portraitUrl, particleCount, PORTRAIT_PLANE);
+	await yieldToBrowser();
+	const structure = buildStructure(particleCount);
+	await yieldToBrowser();
 
 	const sourceData = buildSourceData(particleCount, portrait.points, portrait.colors, structure.targets);
 	const sourceBuffer = device.createBuffer({ size: sourceData.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
 	device.queue.writeBuffer(sourceBuffer, 0, sourceData);
 
+	await yieldToBrowser();
 	const particleData = buildParticleData(particleCount, portrait.points, portrait.colors);
 	const particleBuffer = device.createBuffer({ size: particleData.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
 	device.queue.writeBuffer(particleBuffer, 0, particleData);
@@ -248,6 +253,7 @@ export async function createHeroRenderer(options: HeroRendererOptions): Promise<
 	let smoothPointerX = 0;
 	let smoothPointerY = 0;
 	let reveal = 0;
+	let intro = 0;
 	let elapsed = 0;
 	let lastTime = 0;
 	let frameHandle = 0;
@@ -267,6 +273,7 @@ export async function createHeroRenderer(options: HeroRendererOptions): Promise<
 		lastTime = now;
 		elapsed += dt;
 		reveal = Math.min(1, reveal + dt / 0.8);
+		intro = Math.min(1, intro + dt / 2.4);
 		smoothPointerX += (pointerX - smoothPointerX) * Math.min(1, dt * 4);
 		smoothPointerY += (pointerY - smoothPointerY) * Math.min(1, dt * 4);
 
@@ -304,6 +311,7 @@ export async function createHeroRenderer(options: HeroRendererOptions): Promise<
 		uniformValues[24] = 0.88;
 		uniformValues[25] = 0.5 + progress * 0.3;
 		uniformValues[26] = reveal;
+		uniformValues[27] = intro * intro * (3 - 2 * intro); // smoothstep
 		device.queue.writeBuffer(uniformBuffer, 0, uniformValues);
 
 		compositeValues[0] = width;
