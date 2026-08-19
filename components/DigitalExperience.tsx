@@ -296,7 +296,7 @@ function HeroPortrait() {
 		<div className="identity-module">
 			<div className="module-topline"><span>{copy.profileLabel}</span><span className="online"><i /> {copy.profileStatus}</span></div>
 			<div className="portrait-window">
-				<Image priority src="/afaya.jpg" alt={copy.portraitAlt} fill sizes="(max-width: 900px) 88vw, 470px" />
+				<Image priority src="/afaya-portrait.jpg" alt={copy.portraitAlt} fill sizes="(max-width: 900px) 88vw, 470px" />
 				<div className="portrait-shade" aria-hidden="true" />
 				<span className="portrait-index" aria-hidden="true">AA / 01</span>
 				<span className="portrait-note">{copy.profileNote}</span>

@@ -58,11 +58,11 @@ export function ProjectsIndexPage() {
 				<meta property="og:description" content={copy.description} />
 				<meta property="og:type" content="website" />
 				<meta property="og:url" content={canonical} />
-				<meta property="og:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta property="og:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 				<meta name="twitter:card" content="summary" />
 				<meta name="twitter:title" content={copy.title} />
 				<meta name="twitter:description" content={copy.description} />
-				<meta name="twitter:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta name="twitter:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 			</Head>
 
 			<a className="skip-link" href="#projects-content">{isSpanish ? "Saltar al contenido" : "Skip to content"}</a>

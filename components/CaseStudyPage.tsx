@@ -70,11 +70,11 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 				<meta property="og:url" content={canonical} />
 				<meta property="og:site_name" content="Andres Aya — Software Engineer" />
 				<meta property="og:locale" content={isSpanish ? "es_CO" : "en_US"} />
-				<meta property="og:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta property="og:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 				<meta name="twitter:card" content="summary" />
 				<meta name="twitter:title" content={title} />
 				<meta name="twitter:description" content={description} />
-				<meta name="twitter:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta name="twitter:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 			</Head>
 

@@ -19,7 +19,7 @@ export default function Home() {
 		"@type": "Person",
 		name: "Andres Aya",
 		url: canonical,
-		image: "https://afaya.com.co/afaya.jpg",
+		image: "https://afaya.com.co/afaya-portrait.jpg",
 		jobTitle: isSpanish ? "Ingeniero de software" : "Software Engineer",
 		description,
 		homeLocation: { "@type": "Place", name: "Bogotá, Colombia" },
@@ -48,7 +48,7 @@ export default function Home() {
 				<meta property="og:url" content={canonical} />
 				<meta property="og:site_name" content="Andres Aya — Software Engineer" />
 				<meta property="og:locale" content={locale} />
-				<meta property="og:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta property="og:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 				<meta property="og:image:width" content="640" />
 				<meta property="og:image:height" content="640" />
 				<meta property="og:image:alt" content={isSpanish ? "Retrato de Andres Aya" : "Portrait of Andres Aya"} />
@@ -56,7 +56,7 @@ export default function Home() {
 				<meta name="twitter:card" content="summary" />
 				<meta name="twitter:title" content={title} />
 				<meta name="twitter:description" content={description} />
-				<meta name="twitter:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta name="twitter:image" content="https://afaya.com.co/afaya-portrait.jpg" />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 			</Head>
 			<DigitalExperience />
