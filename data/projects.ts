@@ -9,20 +9,10 @@ export interface Project {
 	href: string;
 	/** GitHub repository link (optional) */
 	repo?: string;
-	/** Screenshot image path in /public (optional) */
-	image?: string;
 	/** Use a logo component instead of a screenshot */
 	logo?: "whatsper" | "notiauto" | "edge-tts";
 	/** Tech stack tags */
 	tags: string[];
-	/** GitHub stars (optional) */
-	stars?: number;
-	/** GitHub forks (optional) */
-	forks?: number;
-	/** Accent gradient used for the card glow/border */
-	accent: string;
-	/** Whether to highlight it as a flagship project */
-	featured?: boolean;
 }
 
 export const projects: Project[] = [
@@ -36,8 +26,6 @@ export const projects: Project[] = [
 		href: "https://whatsper.co",
 		logo: "whatsper",
 		tags: ["TypeScript", "WhatsApp", "SaaS"],
-		accent: "linear-gradient(135deg, #007CF0, #00DFD8)",
-		featured: true,
 	},
 	{
 		id: "notiauto",
@@ -49,8 +37,6 @@ export const projects: Project[] = [
 		href: "https://notiauto.co",
 		logo: "notiauto",
 		tags: ["Scraping", "Python", "Notifications"],
-		accent: "linear-gradient(135deg, #FF4D4D, #F9CB28)",
-		featured: true,
 	},
 	{
 		id: "bot-wa-baileys",
@@ -62,10 +48,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/bot-wa-baileys",
 		repo: "https://github.com/andresayac/bot-wa-baileys",
 		tags: ["TypeScript", "Baileys", "WhatsApp Bot"],
-		stars: 117,
-		forks: 67,
-		accent: "linear-gradient(135deg, #25D366, #128C7E)",
-		featured: true,
 	},
 	{
 		id: "edge-tts",
@@ -78,10 +60,6 @@ export const projects: Project[] = [
 		repo: "https://github.com/andresayac/edge-tts",
 		logo: "edge-tts",
 		tags: ["TypeScript", "TTS", "npm"],
-		stars: 142,
-		forks: 18,
-		accent: "linear-gradient(135deg, #7928CA, #FF0080)",
-		featured: true,
 	},
 	{
 		id: "flowkit",
@@ -93,7 +71,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/flowkit",
 		repo: "https://github.com/andresayac/flowkit",
 		tags: ["TypeScript", "AI", "LLM", "Agents"],
-		accent: "linear-gradient(135deg, #00C6FF, #0072FF)",
 	},
 	{
 		id: "instapick",
@@ -105,7 +82,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/instapick",
 		repo: "https://github.com/andresayac/instapick",
 		tags: ["Node.js", "Express", "GraphQL", "Scraper"],
-		accent: "linear-gradient(135deg, #F58529, #DD2A7B)",
 	},
 	{
 		id: "dayax-music",
@@ -117,7 +93,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/dayax-music",
 		repo: "https://github.com/andresayac/dayax-music",
 		tags: ["Vue", "Music", "Streaming"],
-		accent: "linear-gradient(135deg, #1DB954, #191414)",
 	},
 	{
 		id: "transmi-app",
@@ -129,7 +104,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/transmi-app",
 		repo: "https://github.com/andresayac/transmi-app",
 		tags: ["Next.js", "Mapbox", "shadcn/ui"],
-		accent: "linear-gradient(135deg, #E4002B, #FF6B6B)",
 	},
 	{
 		id: "ssml-builder",
@@ -141,7 +115,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/ssml-builder",
 		repo: "https://github.com/andresayac/ssml-builder",
 		tags: ["TypeScript", "TTS", "SSML", "Azure"],
-		accent: "linear-gradient(135deg, #4285F4, #34A853)",
 	},
 	{
 		id: "edge-tts-php",
@@ -153,9 +126,6 @@ export const projects: Project[] = [
 		href: "https://github.com/andresayac/edge-tts-php",
 		repo: "https://github.com/andresayac/edge-tts-php",
 		tags: ["PHP", "TTS"],
-		stars: 19,
-		forks: 7,
-		accent: "linear-gradient(135deg, #777BB4, #4F5B93)",
 	},
 	{
 		id: "bot-wa-bing-ai",
@@ -166,11 +136,7 @@ export const projects: Project[] = [
 		},
 		href: "https://github.com/andresayac/bot-wa-bing-ai",
 		repo: "https://github.com/andresayac/bot-wa-bing-ai",
-		image: "/chatgpt_bot_wa.png",
 		tags: ["JavaScript", "GPT-4", "WhatsApp Bot"],
-		stars: 7,
-		forks: 5,
-		accent: "linear-gradient(135deg, #10A37F, #1A7F64)",
 	},
 	{
 		id: "bot-wa-games",
@@ -181,8 +147,6 @@ export const projects: Project[] = [
 		},
 		href: "https://github.com/andresayac/bot-wa-games",
 		repo: "https://github.com/andresayac/bot-wa-games",
-		image: "/chatbot_games.png",
 		tags: ["JavaScript", "Games", "WhatsApp Bot"],
-		accent: "linear-gradient(135deg, #FF6B6B, #FFA500)",
 	},
 ];

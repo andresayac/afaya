@@ -1,13 +1,15 @@
 import "../styles/globals.scss";
 import "../styles/digital-core.scss";
 import type { AppProps } from "next/app";
-import { LanguageProvider } from "../contexts/LanguageContext";
+import { Language, LanguageProvider } from "../contexts/LanguageContext";
 import { ThemeProvider } from "../contexts/ThemeContext";
 
-export default function App({ Component, pageProps }: AppProps) {
+type PortfolioPageProps = { initialLanguage?: Language };
+
+export default function App({ Component, pageProps }: AppProps<PortfolioPageProps>) {
 	return (
 		<ThemeProvider>
-			<LanguageProvider>
+			<LanguageProvider initialLanguage={pageProps.initialLanguage}>
 				<Component {...pageProps} />
 			</LanguageProvider>
 		</ThemeProvider>
