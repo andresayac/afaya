@@ -195,10 +195,6 @@
 		}
 	}
 
-	.mobile-dock {
-		display: none;
-	}
-
 	.interface-controls {
 		display: flex;
 		justify-self: end;
@@ -242,6 +238,10 @@
 			background: linear-gradient(90deg, var(--dc-cyan), var(--dc-violet), var(--dc-pink));
 		}
 	}
+}
+
+.mobile-dock {
+	display: none;
 }
 
 .digital-core,
@@ -1698,33 +1698,48 @@
 		grid-template-columns: 1fr auto;
 
 		.desktop-nav { display: none; }
+	}
 
-		.mobile-dock {
-			position: fixed;
-			left: 50%;
-			bottom: 1rem;
-			display: flex;
-			width: min(calc(100% - 2rem), 520px);
-			padding: 0.4rem;
-			transform: translateX(-50%);
-			border: 1px solid var(--dc-border-strong);
-			border-radius: 15px;
-			background: color-mix(in srgb, var(--dc-surface-strong) 90%, transparent);
-			box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
-			backdrop-filter: blur(22px);
+	.mobile-dock {
+		position: fixed;
+		left: 50%;
+		bottom: max(1rem, env(safe-area-inset-bottom));
+		z-index: 110;
+		display: flex;
+		align-items: stretch;
+		width: min(calc(100% - 2rem), 520px);
+		padding: 0.4rem;
+		transform: translateX(-50%);
+		border: 1px solid var(--dc-border-strong);
+		border-radius: 15px;
+		background: color-mix(in srgb, var(--dc-surface-strong) 90%, transparent);
+		box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
+		backdrop-filter: blur(22px) saturate(130%);
 
-			a {
-				flex: 1;
-				display: grid;
-				gap: 0.2rem;
-				padding: 0.55rem 0.45rem;
-				font-size: 0.62rem;
-				text-align: center;
+		a {
+			position: relative;
+			flex: 1;
+			display: grid;
+			place-content: center;
+			gap: 0.2rem;
+			min-height: 46px;
+			padding: 0.55rem 0.45rem;
+			border-radius: 10px;
+			color: var(--dc-muted);
+			font-size: 0.62rem;
+			font-weight: 600;
+			text-align: center;
+			transition: color 0.2s ease, background 0.2s ease;
 
-				span {
-					color: var(--dc-faint);
-					font: 600 0.45rem/1 monospace;
-				}
+			span {
+				color: var(--dc-faint);
+				font: 600 0.45rem/1 monospace;
+			}
+
+			&:hover,
+			&.active {
+				color: var(--dc-text);
+				background: color-mix(in srgb, var(--dc-text) 7%, transparent);
 			}
 		}
 	}
@@ -1790,20 +1805,20 @@
 
 		.logo-mark { width: 38px; height: 38px; border-radius: 10px; }
 		.interface-controls button { width: 38px; height: 38px; border-radius: 9px; }
+	}
 
-		.mobile-dock {
-			bottom: 0.6rem;
-			width: calc(100% - 1rem);
-			border-radius: 13px;
+	.mobile-dock {
+		bottom: max(0.6rem, env(safe-area-inset-bottom));
+		width: calc(100% - 1rem);
+		border-radius: 13px;
 
-			a { padding: 0.5rem 0.2rem; font-size: 0.52rem; }
-		}
+		a { padding: 0.5rem 0.2rem; font-size: 0.52rem; }
 	}
 
 	.core-hero {
 		align-items: flex-end;
 		min-height: 100svh;
-		padding: 24rem 1.25rem 4rem;
+		padding: 24rem 1.25rem 7rem;
 
 		&::after { left: 1.25rem; right: 1.25rem; }
 	}

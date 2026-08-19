@@ -252,6 +252,7 @@ function Header({ activeSection }: { activeSection: string }) {
 	];
 
 	return (
+		<>
 		<header className="core-header">
 			<a className="core-logo" href="#top" aria-label="Andres Aya — inicio">
 				<span className="logo-mark">AA</span>
@@ -261,13 +262,6 @@ function Header({ activeSection }: { activeSection: string }) {
 				{links.map((link) => (
 					<a key={link.id} href={`#${link.id}`} className={activeSection === link.id ? "active" : ""}>
 						{link.label}
-					</a>
-				))}
-			</nav>
-			<nav className="mobile-dock" aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"}>
-				{links.map((link, index) => (
-					<a key={link.id} href={`#${link.id}`} className={activeSection === link.id ? "active" : ""}>
-						<span>0{index + 1}</span>{link.label}
 					</a>
 				))}
 			</nav>
@@ -281,6 +275,14 @@ function Header({ activeSection }: { activeSection: string }) {
 			</div>
 			<div className="page-progress" aria-hidden="true"><span /></div>
 		</header>
+		<nav className="mobile-dock" aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"}>
+			{links.map((link, index) => (
+				<a key={link.id} href={`#${link.id}`} className={activeSection === link.id ? "active" : ""}>
+					<span>0{index + 1}</span>{link.label}
+				</a>
+			))}
+		</nav>
+		</>
 	);
 }
 
