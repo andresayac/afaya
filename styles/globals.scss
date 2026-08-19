@@ -1,28 +1,35 @@
 :root {
 	--page-progress: 0;
 	--container: 1280px;
-	--background: #06080d;
-	--background-rgb: 6, 8, 13;
-	--background-secondary: #0d121c;
-	--text: #eaf2ff;
-	--text-secondary: #9caac0;
-	--dc-bg: #06080d;
-	--dc-surface: rgba(13, 18, 28, 0.78);
-	--dc-surface-solid: #0d121c;
-	--dc-surface-strong: rgba(10, 14, 22, 0.94);
-	--dc-border: rgba(157, 184, 219, 0.15);
-	--dc-border-strong: rgba(157, 184, 219, 0.3);
-	--dc-text: #eaf2ff;
-	--dc-muted: #9caac0;
-	--dc-faint: #7f8aa3;
-	--dc-cyan: #49d6e9;
-	--dc-blue: #4c8dff;
-	--dc-violet: #7c5cfc;
-	--dc-coral: #ff6b5e;
-	--dc-green: #55d6a9;
-	--dc-action: #5636c9;
-	--dc-grid: rgba(128, 171, 219, 0.055);
-	--dc-shadow: 0 36px 110px rgba(0, 0, 0, 0.45);
+	--background: #030316;
+	--background-rgb: 3, 3, 22;
+	--background-secondary: #081026;
+	--text: #eaf3ff;
+	--text-secondary: #9fb2cc;
+	--dc-bg: #030316;
+	--dc-surface: rgba(8, 16, 38, 0.74);
+	--dc-surface-solid: #081026;
+	--dc-surface-strong: rgba(5, 9, 28, 0.94);
+	--dc-border: rgba(120, 172, 220, 0.16);
+	--dc-border-strong: rgba(120, 172, 220, 0.32);
+	--dc-text: #eaf3ff;
+	--dc-muted: #9fb2cc;
+	--dc-faint: #7286a3;
+	--dc-cyan: #01c6f1;
+	--dc-blue: #02a5da;
+	--dc-deep: #08649b;
+	--dc-navy: #082953;
+	--dc-magenta: #e52166;
+	--dc-wine: #a21c55;
+	--dc-ember: #5b0927;
+	--dc-violet: #e52166;
+	--dc-coral: #a21c55;
+	--dc-green: #21e2a8;
+	--dc-action: #e52166;
+	--dc-grid: rgba(1, 198, 241, 0.06);
+	--dc-shadow: 0 36px 110px rgba(2, 2, 14, 0.62);
+	--dc-glow-cyan: 0 0 34px color-mix(in srgb, var(--dc-cyan) 45%, transparent);
+	--dc-glow-magenta: 0 0 34px color-mix(in srgb, var(--dc-magenta) 45%, transparent);
 	color-scheme: dark;
 }
 
@@ -43,12 +50,19 @@
 	--dc-faint: #626b7d;
 	--dc-cyan: #006b7e;
 	--dc-blue: #155fce;
+	--dc-deep: #084d78;
+	--dc-navy: #082953;
+	--dc-magenta: #b3134c;
+	--dc-wine: #8b1746;
+	--dc-ember: #5b0927;
 	--dc-violet: #5636c9;
 	--dc-coral: #b93b32;
 	--dc-green: #006b58;
 	--dc-action: #5636c9;
 	--dc-grid: rgba(34, 51, 76, 0.075);
 	--dc-shadow: 0 30px 90px rgba(62, 52, 36, 0.14);
+	--dc-glow-cyan: 0 0 26px color-mix(in srgb, var(--dc-cyan) 22%, transparent);
+	--dc-glow-magenta: 0 0 26px color-mix(in srgb, var(--dc-magenta) 22%, transparent);
 	color-scheme: light;
 }
 

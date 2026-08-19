@@ -1,8 +1,9 @@
-import Image from "next/image";
-import { FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
+import { CSSProperties, FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useTheme } from "../contexts/ThemeContext";
 import { JOURNEY_COPY } from "../data/journey";
+import { useReveal } from "../hooks/useReveal";
+import { HeroStage } from "./hero/HeroStage";
 import { GitHub, LinkedIn, TwitterX } from "./images";
 import { ProjectMark } from "./ProjectMark";
 import { TextWithLinks } from "./TextWithLinks";
@@ -26,6 +27,13 @@ const COPY = {
 			profileStatus: "PRESENTE",
 			profileRole: "FULLSTACK · OPEN SOURCE · IA",
 			profileNote: "UNA PERSONA DETRÁS DEL CÓDIGO",
+			stage: {
+				scrollHint: "Baja para construir",
+				assembledKicker: "SISTEMA ENSAMBLADO",
+				assembledTitle: "Cuatro capas, una sola forma de pensar.",
+				assembledBody: "Empiezo por la infraestructura que sostiene, sigo por los datos que fluyen y termino en la interfaz donde alguien decide algo. La inteligencia artificial entra cuando mejora una tarea concreta.",
+				layers: ["Inteligencia Artificial", "Frontend", "Backend", "Sistemas"],
+			},
 		},
 		metrics: [
 			{ value: "2013", label: "el comienzo", detail: "El año en que la curiosidad se convirtió en código." },
@@ -98,6 +106,13 @@ const COPY = {
 			profileStatus: "PRESENT",
 			profileRole: "FULLSTACK · OPEN SOURCE · AI",
 			profileNote: "A PERSON BEHIND THE CODE",
+			stage: {
+				scrollHint: "Scroll to build",
+				assembledKicker: "SYSTEM ASSEMBLED",
+				assembledTitle: "Four layers, one way of thinking.",
+				assembledBody: "I start with the infrastructure that holds everything up, move through the data that flows and end at the interface where someone makes a decision. Artificial intelligence joins in when it improves a concrete task.",
+				layers: ["Artificial Intelligence", "Frontend", "Backend", "Systems"],
+			},
 		},
 		metrics: [
 			{ value: "2013", label: "the beginning", detail: "The year curiosity became code." },
@@ -288,54 +303,9 @@ function Header({ activeSection }: { activeSection: string }) {
 	);
 }
 
-function HeroPortrait() {
-	const { language } = useLanguage();
-	const copy = COPY[language].hero;
-
-	return (
-		<div className="identity-module">
-			<div className="module-topline"><span>{copy.profileLabel}</span><span className="online"><i /> {copy.profileStatus}</span></div>
-			<div className="portrait-window">
-				<Image priority src="/afaya-portrait.jpg" alt={copy.portraitAlt} fill sizes="(max-width: 900px) 88vw, 470px" />
-				<div className="portrait-shade" aria-hidden="true" />
-				<span className="portrait-index" aria-hidden="true">AA / 01</span>
-				<span className="portrait-note">{copy.profileNote}</span>
-			</div>
-			<div className="module-data">
-				<div><span>ANDRES AYA</span><strong>SOFTWARE ENGINEER</strong></div>
-				<small>{copy.profileRole}</small>
-			</div>
-		</div>
-	);
-}
-
 function Hero() {
 	const { language } = useLanguage();
-	const copy = COPY[language].hero;
-
-	return (
-		<section className="core-hero" id="top" aria-labelledby="hero-title">
-			<div className="hero-grid" aria-hidden="true" />
-			<div className="hero-copy">
-				<p className="system-kicker"><span>00</span>{copy.eyebrow}</p>
-				<h1 id="hero-title">
-					<span>{copy.line1}</span>
-					<span className="gradient-line">{copy.line2}</span>
-					<span>{copy.line3}</span>
-				</h1>
-				<p className="hero-body">{copy.body}</p>
-				<div className="hero-actions">
-					<a className="core-button primary" href="#trajectory">{copy.primary}<ArrowIcon /></a>
-					<a className="core-button secondary" href="#capabilities">{copy.secondary}</a>
-				</div>
-				<div className="hero-meta">
-					<span className="availability"><i />{copy.availability}</span>
-					<span>{copy.location}</span>
-				</div>
-			</div>
-			<HeroPortrait />
-		</section>
-	);
+	return <HeroStage copy={COPY[language].hero} />;
 }
 
 function Metrics() {
@@ -343,7 +313,7 @@ function Metrics() {
 	return (
 		<div className="core-metrics" aria-label={language === "es" ? "Resumen profesional" : "Professional summary"}>
 			{COPY[language].metrics.map((metric, index) => (
-				<div className="metric" key={metric.label}>
+				<div className="metric" key={metric.label} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}>
 					<span className="metric-index">0{index + 1}</span>
 					<strong>{metric.value}</strong>
 					<div><span>{metric.label}</span><p>{metric.detail}</p></div>
@@ -366,14 +336,14 @@ function PopularProjects() {
 
 	return (
 		<section className="popular-projects" aria-labelledby="popular-projects-title">
-			<div className="popular-projects-intro">
+			<div className="popular-projects-intro" data-reveal>
 				<p className="system-kicker">{copy.kicker}</p>
 				<h2 id="popular-projects-title">{copy.title}</h2>
 				<p>{copy.body}</p>
 			</div>
 			<div className="popular-projects-rail">
 				{POPULAR_PROJECTS.map((project, index) => (
-					<a key={project.id} href={`${prefix}/projects/${project.id}/`} aria-label={`${project.name} — ${copy.types[index]}`}>
+					<a key={project.id} href={`${prefix}/projects/${project.id}/`} aria-label={`${project.name} — ${copy.types[index]}`} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as CSSProperties}>
 						<span>0{index + 1}</span>
 						<div className={project.id}><ProjectMark id={project.id} /></div>
 						<small>{copy.types[index]}</small>
@@ -388,7 +358,7 @@ function PopularProjects() {
 
 function SectionHeading({ id, kicker, title, body }: { id: string; kicker: string; title: string; body: string }) {
 	return (
-		<header className="section-intro">
+		<header className="section-intro" data-reveal>
 			<p className="system-kicker">{kicker}</p>
 			<div className="section-title-row">
 				<h2 id={id}>{title}</h2>
@@ -413,7 +383,7 @@ function JourneySection() {
 	return (
 		<section className="core-section journey-section" id="trajectory" aria-labelledby="journey-title">
 			<SectionHeading id="journey-title" kicker={copy.kicker} title={copy.title} body={copy.body} />
-			<div className="journey-console">
+			<div className="journey-console" data-reveal>
 				<div className="release-tabs" role="tablist" aria-label={language === "es" ? "Versiones de la trayectoria" : "Career versions"}>
 					{JOURNEY_RELEASES.map((item, index) => (
 						<button
@@ -476,7 +446,7 @@ function CapabilitiesSection() {
 	return (
 		<section className="core-section capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
 			<SectionHeading id="capabilities-title" kicker={copy.kicker} title={copy.title} body={copy.body} />
-			<div className="capability-interface">
+			<div className="capability-interface" data-reveal>
 				<div className="capability-selector">
 					<div className="matrix-titlebar"><span>{copy.matrix}</span><span>profile.json</span></div>
 					<div className="capability-tabs" role="tablist" aria-label={language === "es" ? "Capacidades" : "Capabilities"}>
@@ -538,7 +508,7 @@ function ContactSection() {
 
 	return (
 		<section className="core-section contact-section" id="contact" aria-labelledby="contact-title">
-			<div className="contact-shell">
+			<div className="contact-shell" data-reveal>
 				<div className="contact-copy">
 					<p className="system-kicker">{copy.kicker}</p>
 					<div className="channel-status"><i />{copy.status}</div>
@@ -585,6 +555,7 @@ export function DigitalExperience() {
 	const { language } = useLanguage();
 	const sectionIds = useMemo(() => ["trajectory", "capabilities", "contact"], []);
 	const activeSection = usePageSignals(sectionIds);
+	useReveal();
 
 	useEffect(() => {
 		document.documentElement.lang = language;

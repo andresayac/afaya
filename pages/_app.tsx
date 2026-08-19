@@ -1,5 +1,7 @@
 import "../styles/globals.scss";
 import "../styles/digital-core.scss";
+import "../styles/hero-stage.scss";
+import "../styles/motion.scss";
 import type { AppProps } from "next/app";
 import { Language, LanguageProvider } from "../contexts/LanguageContext";
 import { ThemeProvider } from "../contexts/ThemeContext";

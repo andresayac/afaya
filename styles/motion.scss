@@ -1,0 +1,164 @@
+/* Reveal-on-scroll plus the neon polish that makes the palette play across the page. */
+
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(20px);
+	transition:
+		opacity 0.75s cubic-bezier(0.22, 0.7, 0.2, 1),
+		transform 0.75s cubic-bezier(0.22, 0.7, 0.2, 1);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="shown"] {
+	opacity: 1;
+	transform: none;
+}
+
+.ambient-system i {
+	animation: ambient-drift 26s ease-in-out infinite alternate;
+
+	&:nth-child(2) {
+		animation-duration: 34s;
+		animation-delay: -8s;
+	}
+
+	&:last-child {
+		animation-duration: 30s;
+		animation-delay: -16s;
+	}
+}
+
+@keyframes ambient-drift {
+	from { transform: translate3d(0, 0, 0) scale(1); }
+	to { transform: translate3d(3vw, -4vh, 0) scale(1.12); }
+}
+
+.page-progress span {
+	background: linear-gradient(90deg, var(--dc-cyan), var(--dc-magenta));
+	box-shadow: 0 0 12px color-mix(in srgb, var(--dc-cyan) 55%, transparent);
+}
+
+.core-button {
+	position: relative;
+	overflow: hidden;
+
+	&.primary {
+		background: linear-gradient(112deg, var(--dc-blue), var(--dc-magenta) 78%);
+		box-shadow: 0 18px 44px color-mix(in srgb, var(--dc-magenta) 26%, transparent);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.28), transparent 80%);
+			transform: translateX(-110%);
+			transition: transform 0.65s ease;
+		}
+
+		&:hover::after {
+			transform: translateX(110%);
+		}
+	}
+
+	&.secondary:hover {
+		border-color: color-mix(in srgb, var(--dc-cyan) 55%, transparent);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--dc-cyan) 30%, transparent), var(--dc-glow-cyan);
+	}
+}
+
+.metric {
+	transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease;
+
+	&:hover {
+		border-color: color-mix(in srgb, var(--dc-cyan) 45%, transparent);
+		box-shadow: 0 22px 60px color-mix(in srgb, var(--dc-cyan) 12%, transparent);
+		transform: translateY(-3px);
+	}
+}
+
+.popular-projects-rail a {
+	transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease;
+
+	&:hover {
+		border-color: color-mix(in srgb, var(--dc-magenta) 48%, transparent);
+		box-shadow: 0 26px 70px color-mix(in srgb, var(--dc-magenta) 16%, transparent);
+		transform: translateY(-4px);
+	}
+
+	i {
+		transition: transform 0.3s ease;
+	}
+
+	&:hover i {
+		transform: translate(3px, -3px);
+	}
+}
+
+.release-tabs button.active,
+.capability-tabs button.active {
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dc-cyan) 32%, transparent), 0 0 24px color-mix(in srgb, var(--dc-cyan) 12%, transparent);
+}
+
+.commit-list button {
+	transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+
+	&:hover {
+		transform: translateX(3px);
+	}
+
+	&.active i {
+		box-shadow: 0 0 14px var(--dc-cyan);
+	}
+}
+
+.skill-matrix span {
+	transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+	&:hover {
+		border-color: color-mix(in srgb, var(--dc-magenta) 50%, transparent);
+		color: var(--dc-text);
+		box-shadow: 0 0 20px color-mix(in srgb, var(--dc-magenta) 18%, transparent);
+		transform: translateY(-2px);
+	}
+}
+
+.core-form {
+	input:focus-visible,
+	textarea:focus-visible {
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--dc-cyan) 45%, transparent), var(--dc-glow-cyan);
+	}
+}
+
+.channel-status i,
+.hero-meta .availability i {
+	animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+	0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
+	50% { opacity: 0.55; box-shadow: 0 0 22px currentColor; }
+}
+
+.footer-socials a {
+	transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+
+	&:hover {
+		color: var(--dc-cyan);
+		filter: drop-shadow(0 0 10px color-mix(in srgb, var(--dc-cyan) 55%, transparent));
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.ambient-system i,
+	.channel-status i,
+	.hero-meta .availability i {
+		animation: none;
+	}
+}
