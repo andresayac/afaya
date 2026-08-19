@@ -1,80 +1,63 @@
 import Image from "next/image";
-import React, { FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useTheme } from "../contexts/ThemeContext";
-import { Project, projects } from "../data/projects";
 import { JOURNEY_COPY } from "../data/journey";
 import { GitHub, LinkedIn, TwitterX } from "./images";
-import { ProjectMark } from "./ProjectMark";
 import { TextWithLinks } from "./TextWithLinks";
 
 const COPY = {
 	es: {
-		nav: { projects: "Sistemas", trajectory: "Historia", capabilities: "Evidencia", contact: "Contacto" },
+		nav: { projects: "Proyectos", trajectory: "Historia", capabilities: "Perfil", contact: "Contacto" },
 		headerStatus: "Disponible para proyectos selectos",
 		headerCta: "Hablemos",
 		hero: {
 			eyebrow: "ANDRES AYA · SOFTWARE ENGINEER · BOGOTÁ",
-			line1: "Construyo productos que",
-			line2: "conversan, notifican",
-			line3: "y automatizan.",
-			body: "Diseño y desarrollo plataformas completas —de WhatsApp a voz e inteligencia artificial— y las llevo desde una necesidad real hasta producción.",
-			primary: "Ver 3 sistemas reales",
-			secondary: "Conocer mi historia",
+			line1: "Hola, soy Andres Aya.",
+			line2: "Pienso, diseño",
+			line3: "y construyo software.",
+			body: "Soy ingeniero de software, curioso por oficio y obsesivo con los detalles. Me gusta convertir problemas complejos en experiencias claras, útiles y humanas.",
+			primary: "Conocer mi historia",
+			secondary: "Ver mi perfil técnico",
 			availability: "Disponible para nuevos retos",
 			location: "Bogotá · Colombia",
 			portraitAlt: "Retrato de Andres Aya",
-			mapLabel: "MAPA DE SISTEMAS / EN VIVO",
-			mapStatus: "3 SISTEMAS CONECTADOS",
-			signal: "SEÑAL",
-			result: "RESULTADO",
+			profileLabel: "andres.jpg / perfil",
+			profileStatus: "PRESENTE",
+			profileRole: "FULLSTACK · OPEN SOURCE · IA",
+			profileNote: "UNA PERSONA DETRÁS DEL CÓDIGO",
 		},
 		metrics: [
-			{ value: "2013", label: "primer commit", detail: "Una trayectoria continua construyendo y aprendiendo." },
-			{ value: "03", label: "sistemas insignia", detail: "Mensajería, monitoreo y voz convertidos en producto." },
-			{ value: "13", label: "hitos documentados", detail: "La historia completa, con decisiones y contexto." },
-			{ value: "04", label: "capas conectadas", detail: "Producto, frontend, backend e inteligencia artificial." },
+			{ value: "2013", label: "el comienzo", detail: "El año en que la curiosidad se convirtió en código." },
+			{ value: "10+", label: "años creando", detail: "Aprendizaje continuo entre producto, web y sistemas." },
+			{ value: "04", label: "áreas conectadas", detail: "Frontend, backend, infraestructura e inteligencia artificial." },
+			{ value: "01", label: "forma de trabajar", detail: "Entender primero, construir con intención y cuidar el detalle." },
 		],
-		projects: {
-			kicker: "01 / SISTEMAS EN PRODUCCIÓN",
-			title: "Tres señales. Tres productos. Resultados reales.",
-			body: "Cada sistema parte de una entrada concreta, toma decisiones y entrega un resultado útil. Esa relación entre problema y producto define mi trabajo.",
-			open: "Abrir producto",
-			source: "Ver código",
-			caseStudy: "Explorar caso",
-			challenge: "Problema",
-			contribution: "Construcción",
-			proof: "Evidencia",
-			featured: "SISTEMA DESTACADO",
-			library: "Laboratorio abierto",
-			libraryBody: "Experimentos, librerías y productos que muestran cómo pienso, pruebo y convierto curiosidad en software.",
-			all: "Explorar todos los repositorios",
-		},
 		journey: {
-			kicker: "02 / CODE HISTORY",
-			title: "Cinco versiones de una carrera que sigue desplegándose.",
-			body: "Trece hitos agrupados por etapas. No es una lista de fechas: es la evolución de una forma de resolver problemas.",
+			kicker: "01 / MI HISTORIA",
+			title: "Antes del código hubo curiosidad. Después, una historia propia.",
+			body: "Trece momentos que cuentan de dónde vengo, qué fui aprendiendo y cómo cambió mi forma de pensar. No es un currículum: es el camino.",
 			previous: "Anterior",
 			next: "Siguiente",
 			commit: "commit activo",
 		},
 		capabilities: {
-			kicker: "03 / EVIDENCIA TÉCNICA",
-			title: "Las tecnologías importan cuando sostienen una decisión.",
-			body: "En lugar de una nube de logos, esta matriz conecta cada capacidad con sistemas donde realmente fue aplicada.",
-			matrix: "Matriz proyecto × capacidad",
-			active: "CAPACIDAD ACTIVA",
+			kicker: "02 / CÓMO TRABAJO",
+			title: "Veo el producto completo, incluso cuando trabajo en una sola capa.",
+			body: "Mi perfil no cabe en una lista de logos. Combino criterio visual, ingeniería, sistemas e inteligencia artificial según lo que el problema necesita.",
+			matrix: "Perfil multidisciplinario",
+			active: "ÁREA ACTIVA",
 			groups: [
-				{ id: "frontend", index: "A", title: "Frontend", description: "Interfaces rápidas, claras y preparadas para evolucionar desde un prototipo hasta un producto real.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Next.js", "Mapbox"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
-				{ id: "backend", index: "B", title: "Backend", description: "APIs, datos y procesos asíncronos capaces de sostener experiencias confiables y automatizaciones útiles.", skills: ["TypeScript", "Python", "PHP", "Node.js", "Laravel", "MySQL", "MongoDB", "REST", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
-				{ id: "devops", index: "C", title: "Sistemas", description: "Infraestructura, despliegues e integraciones para llevar una idea desde el entorno local hasta producción.", skills: ["Linux", "Docker", "GitHub Actions", "Cloudflare", "Vercel", "Netlify", "Observabilidad"], evidence: ["Whatsper", "NotiAuto", "Open Source"] },
-				{ id: "ai", index: "D", title: "Inteligencia Artificial", description: "Modelos, agentes, voz y automatizaciones desarrollados alrededor de tareas concretas, no de demostraciones vacías.", skills: ["OpenAI", "Hugging Face", "Llama", "TensorFlow", "PyTorch", "TTS", "NLP"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
+				{ id: "frontend", index: "A", title: "Frontend", description: "Construyo interfaces legibles, rápidas y accesibles. La estética importa, pero siempre al servicio de comprender y actuar.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Next.js", "Mapbox"], evidence: ["Claridad visual", "Accesibilidad", "Rendimiento"] },
+				{ id: "backend", index: "B", title: "Backend", description: "Diseño APIs, datos y procesos asíncronos pensando en confiabilidad, mantenimiento y una experiencia consistente de extremo a extremo.", skills: ["TypeScript", "Python", "PHP", "Node.js", "Laravel", "MySQL", "MongoDB", "REST", "WebSockets"], evidence: ["Arquitectura", "Datos", "Confiabilidad"] },
+				{ id: "devops", index: "C", title: "Sistemas", description: "Me interesa que lo construido viva bien en producción: despliegues claros, infraestructura sobria y señales útiles cuando algo falla.", skills: ["Linux", "Docker", "GitHub Actions", "Cloudflare", "Vercel", "Netlify", "Observabilidad"], evidence: ["Despliegue", "Observabilidad", "Continuidad"] },
+				{ id: "ai", index: "D", title: "Inteligencia Artificial", description: "Uso modelos, agentes y voz cuando mejoran una tarea concreta. La tecnología entra después de entender a la persona y el contexto.", skills: ["OpenAI", "Hugging Face", "Llama", "TensorFlow", "PyTorch", "TTS", "NLP"], evidence: ["Utilidad", "Contexto", "Criterio"] },
 			],
 		},
 		contact: {
-			kicker: "04 / CONTACTO",
-			title: "¿Qué señal quieres convertir en producto?",
-			body: "Cuéntame el problema, el proceso repetitivo o la idea que quieres llevar más lejos. Respondo personalmente.",
+			kicker: "03 / CONTACTO",
+			title: "Si mi forma de pensar conecta contigo, conversemos.",
+			body: "Puede ser una oportunidad, una colaboración o simplemente una buena conversación sobre tecnología y producto. Respondo personalmente.",
 			status: "CANAL ABIERTO",
 			response: "Respuesta estimada · 24–48 h",
 			name: "Nombre",
@@ -91,71 +74,56 @@ const COPY = {
 		footer: { note: "Diseñado y construido por Andres Aya", back: "Volver al inicio" },
 	},
 	en: {
-		nav: { projects: "Systems", trajectory: "History", capabilities: "Evidence", contact: "Contact" },
+		nav: { projects: "Projects", trajectory: "Story", capabilities: "Profile", contact: "Contact" },
 		headerStatus: "Available for selected projects",
 		headerCta: "Let's talk",
 		hero: {
 			eyebrow: "ANDRES AYA · SOFTWARE ENGINEER · BOGOTÁ",
-			line1: "I build products that",
-			line2: "converse, notify",
-			line3: "and automate.",
-			body: "I design and develop complete platforms—from WhatsApp to voice and artificial intelligence—and take them from a real need into production.",
-			primary: "See 3 real systems",
-			secondary: "Read my story",
+			line1: "Hi, I’m Andres Aya.",
+			line2: "I think, design",
+			line3: "and build software.",
+			body: "I am a software engineer, curious by trade and obsessive about details. I enjoy turning complex problems into clear, useful and human experiences.",
+			primary: "Read my story",
+			secondary: "See my technical profile",
 			availability: "Available for new challenges",
 			location: "Bogotá · Colombia",
 			portraitAlt: "Portrait of Andres Aya",
-			mapLabel: "SYSTEM MAP / LIVE",
-			mapStatus: "3 CONNECTED SYSTEMS",
-			signal: "SIGNAL",
-			result: "OUTCOME",
+			profileLabel: "andres.jpg / profile",
+			profileStatus: "PRESENT",
+			profileRole: "FULLSTACK · OPEN SOURCE · AI",
+			profileNote: "A PERSON BEHIND THE CODE",
 		},
 		metrics: [
-			{ value: "2013", label: "first commit", detail: "A continuous path of building and learning." },
-			{ value: "03", label: "flagship systems", detail: "Messaging, monitoring and voice turned into products." },
-			{ value: "13", label: "documented milestones", detail: "The complete story, with decisions and context." },
-			{ value: "04", label: "connected layers", detail: "Product, frontend, backend and artificial intelligence." },
+			{ value: "2013", label: "the beginning", detail: "The year curiosity became code." },
+			{ value: "10+", label: "years creating", detail: "Continuous learning across product, web and systems." },
+			{ value: "04", label: "connected fields", detail: "Frontend, backend, infrastructure and artificial intelligence." },
+			{ value: "01", label: "way of working", detail: "Understand first, build with intent and care for the details." },
 		],
-		projects: {
-			kicker: "01 / PRODUCTION SYSTEMS",
-			title: "Three signals. Three products. Real outcomes.",
-			body: "Each system starts with a concrete input, makes decisions and delivers a useful outcome. That relationship between problem and product defines my work.",
-			open: "Open product",
-			source: "View source",
-			caseStudy: "Explore case",
-			challenge: "Problem",
-			contribution: "Build",
-			proof: "Evidence",
-			featured: "FEATURED SYSTEM",
-			library: "Open laboratory",
-			libraryBody: "Experiments, libraries and products that show how I think, test and turn curiosity into software.",
-			all: "Explore all repositories",
-		},
 		journey: {
-			kicker: "02 / CODE HISTORY",
-			title: "Five versions of a career that keeps shipping.",
-			body: "Thirteen milestones grouped into stages. This is not a list of dates; it is the evolution of a way to solve problems.",
+			kicker: "01 / MY STORY",
+			title: "Before code there was curiosity. Then, a story of my own.",
+			body: "Thirteen moments about where I came from, what I learned and how my thinking changed. This is not a résumé; it is the path.",
 			previous: "Previous",
 			next: "Next",
 			commit: "active commit",
 		},
 		capabilities: {
-			kicker: "03 / TECHNICAL EVIDENCE",
-			title: "Technology matters when it supports a decision.",
-			body: "Instead of a cloud of logos, this matrix connects every capability to systems where it was actually applied.",
-			matrix: "Project × capability matrix",
-			active: "ACTIVE CAPABILITY",
+			kicker: "02 / HOW I WORK",
+			title: "I see the whole product, even when I work on one layer.",
+			body: "My profile does not fit in a wall of logos. I combine visual judgment, engineering, systems and artificial intelligence around what the problem needs.",
+			matrix: "Multidisciplinary profile",
+			active: "ACTIVE FIELD",
 			groups: [
-				{ id: "frontend", index: "A", title: "Frontend", description: "Fast, clear interfaces designed to evolve from a prototype into a real product.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Next.js", "Mapbox"], evidence: ["Whatsper", "TransmiApp", "Dayax Music"] },
-				{ id: "backend", index: "B", title: "Backend", description: "APIs, data and asynchronous processes that support reliable experiences and useful automation.", skills: ["TypeScript", "Python", "PHP", "Node.js", "Laravel", "MySQL", "MongoDB", "REST", "WebSockets"], evidence: ["NotiAuto", "InstaPick", "Edge TTS"] },
-				{ id: "devops", index: "C", title: "Systems", description: "Infrastructure, deployments and integrations that take an idea from a local environment into production.", skills: ["Linux", "Docker", "GitHub Actions", "Cloudflare", "Vercel", "Netlify", "Observability"], evidence: ["Whatsper", "NotiAuto", "Open Source"] },
-				{ id: "ai", index: "D", title: "Artificial Intelligence", description: "Models, agents, voice and automation built around concrete tasks—not empty demonstrations.", skills: ["OpenAI", "Hugging Face", "Llama", "TensorFlow", "PyTorch", "TTS", "NLP"], evidence: ["FlowKit", "ChatGPT WA Bot", "SSML Builder"] },
+				{ id: "frontend", index: "A", title: "Frontend", description: "I build legible, fast and accessible interfaces. Aesthetics matter, but always in service of understanding and action.", skills: ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Next.js", "Mapbox"], evidence: ["Visual clarity", "Accessibility", "Performance"] },
+				{ id: "backend", index: "B", title: "Backend", description: "I design APIs, data and asynchronous processes with reliability, maintenance and a consistent end-to-end experience in mind.", skills: ["TypeScript", "Python", "PHP", "Node.js", "Laravel", "MySQL", "MongoDB", "REST", "WebSockets"], evidence: ["Architecture", "Data", "Reliability"] },
+				{ id: "devops", index: "C", title: "Systems", description: "I care about how software lives in production: clear deployments, sober infrastructure and useful signals when something fails.", skills: ["Linux", "Docker", "GitHub Actions", "Cloudflare", "Vercel", "Netlify", "Observability"], evidence: ["Deployment", "Observability", "Continuity"] },
+				{ id: "ai", index: "D", title: "Artificial Intelligence", description: "I use models, agents and voice when they improve a concrete task. Technology comes after understanding the person and context.", skills: ["OpenAI", "Hugging Face", "Llama", "TensorFlow", "PyTorch", "TTS", "NLP"], evidence: ["Utility", "Context", "Judgment"] },
 			],
 		},
 		contact: {
-			kicker: "04 / CONTACT",
-			title: "What signal do you want to turn into a product?",
-			body: "Tell me about the problem, repetitive process or idea you want to take further. I reply personally.",
+			kicker: "03 / CONTACT",
+			title: "If the way I think resonates with you, let’s talk.",
+			body: "It can be an opportunity, a collaboration or simply a good conversation about technology and product. I reply personally.",
 			status: "CHANNEL OPEN",
 			response: "Estimated reply · 24–48 h",
 			name: "Name",
@@ -170,30 +138,6 @@ const COPY = {
 			linkedin: "Talk on LinkedIn",
 		},
 		footer: { note: "Designed and built by Andres Aya", back: "Back to top" },
-	},
-} as const;
-
-const FEATURED_CASES = {
-	whatsper: {
-		input: { es: "Mensaje empresarial", en: "Business message" },
-		output: { es: "Conversación entregada", en: "Conversation delivered" },
-		challenge: { es: "Mantener el contacto con clientes a través de WhatsApp sin convertir cada envío en una tarea manual.", en: "Keep customer communication moving through WhatsApp without turning every send into a manual task." },
-		contribution: { es: "Producto SaaS, experiencia web, lógica de mensajería e integraciones alrededor de WhatsApp.", en: "SaaS product, web experience, messaging logic and WhatsApp-centered integrations." },
-		proof: { es: "Producto web publicado", en: "Live web product" },
-	},
-	notiauto: {
-		input: { es: "Obligación por vencer", en: "Upcoming obligation" },
-		output: { es: "Alerta a tiempo", en: "Timely alert" },
-		challenge: { es: "Hacer visibles vencimientos de tránsito y seguros antes de que el olvido se convierta en un problema.", en: "Make traffic and insurance deadlines visible before forgetting them becomes a problem." },
-		contribution: { es: "Monitoreo de datos, automatización, backend y notificaciones por correo y WhatsApp.", en: "Data monitoring, automation, backend and email and WhatsApp notifications." },
-		proof: { es: "Sistema de monitoreo publicado", en: "Live monitoring system" },
-	},
-	"edge-tts": {
-		input: { es: "Texto + voz", en: "Text + voice" },
-		output: { es: "Audio generado", en: "Generated audio" },
-		challenge: { es: "Simplificar el acceso desde Node y Bun a voces de Microsoft Edge sin exigir una API key.", en: "Simplify access from Node and Bun to Microsoft Edge voices without requiring an API key." },
-		contribution: { es: "API de librería, compatibilidad de runtimes, SSML y una experiencia de uso directa.", en: "Library API, runtime compatibility, SSML and a direct developer experience." },
-		proof: { es: "Paquete open source adoptado por la comunidad", en: "Community-adopted open-source package" },
 	},
 } as const;
 
@@ -223,21 +167,13 @@ const JOURNEY_RELEASES = [
 
 const STORY_LINKS = {
 	PHP: "https://www.php.net/",
-	"proyectos posteriores": "#projects",
-	"subsequent projects": "#projects",
+	"proyectos posteriores": "/projects/",
+	"subsequent projects": "/en/projects/",
 	Whatsper: "https://whatsper.co/",
 	NotiAuto: "https://notiauto.co/",
 	ChatBot: "https://github.com/andresayac/bot-wa-bing-ai/",
 	"Curso de IA": "https://storage.googleapis.com/certificados_algorand_public/Images/7_V_8_IA_1076201754.png",
 };
-
-const EVIDENCE_ROWS = [
-	{ project: "Whatsper", capabilities: ["frontend", "backend", "devops"] },
-	{ project: "NotiAuto", capabilities: ["backend", "devops"] },
-	{ project: "Edge TTS", capabilities: ["backend", "devops", "ai"] },
-	{ project: "FlowKit", capabilities: ["backend", "ai"] },
-	{ project: "TransmiApp", capabilities: ["frontend", "backend"] },
-] as const;
 
 function usePageSignals(sectionIds: string[]) {
 	const [activeSection, setActiveSection] = useState("");
@@ -298,11 +234,12 @@ function Header({ activeSection }: { activeSection: string }) {
 	const { language } = useLanguage();
 	const { actualTheme, setTheme } = useTheme();
 	const copy = COPY[language];
+	const languageRoot = language === "en" ? "/en" : "";
 	const links = [
-		{ id: "projects", label: copy.nav.projects },
-		{ id: "trajectory", label: copy.nav.trajectory },
-		{ id: "capabilities", label: copy.nav.capabilities },
-		{ id: "contact", label: copy.nav.contact },
+		{ id: "trajectory", label: copy.nav.trajectory, href: "#trajectory" },
+		{ id: "capabilities", label: copy.nav.capabilities, href: "#capabilities" },
+		{ id: "projects", label: copy.nav.projects, href: `${languageRoot}/projects/`, page: true },
+		{ id: "contact", label: copy.nav.contact, href: "#contact" },
 	];
 
 	return (
@@ -315,7 +252,7 @@ function Header({ activeSection }: { activeSection: string }) {
 				</a>
 				<nav className="desktop-nav" aria-label={language === "es" ? "Principal" : "Primary"}>
 					{links.map((link) => (
-						<a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? "location" : undefined} className={activeSection === link.id ? "active" : ""}>
+						<a key={link.id} href={link.href} aria-current={!link.page && activeSection === link.id ? "location" : undefined} className={!link.page && activeSection === link.id ? "active" : ""}>
 							{link.label}
 						</a>
 					))}
@@ -333,7 +270,7 @@ function Header({ activeSection }: { activeSection: string }) {
 			</header>
 			<nav className="mobile-dock" aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"}>
 				{links.map((link, index) => (
-					<a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? "location" : undefined} className={activeSection === link.id ? "active" : ""}>
+					<a key={link.id} href={link.href} aria-current={!link.page && activeSection === link.id ? "location" : undefined} className={!link.page && activeSection === link.id ? "active" : ""}>
 						<span>0{index + 1}</span>{link.label}
 					</a>
 				))}
@@ -342,33 +279,22 @@ function Header({ activeSection }: { activeSection: string }) {
 	);
 }
 
-function HeroSignalMap() {
+function HeroPortrait() {
 	const { language } = useLanguage();
 	const copy = COPY[language].hero;
-	const lanes = [
-		{ id: "whatsper" as const, input: language === "es" ? "mensaje" : "message", output: language === "es" ? "conversación" : "conversation" },
-		{ id: "notiauto" as const, input: language === "es" ? "vencimiento" : "deadline", output: language === "es" ? "alerta" : "alert" },
-		{ id: "edge-tts" as const, input: language === "es" ? "texto" : "text", output: language === "es" ? "voz" : "voice" },
-	];
 
 	return (
-		<div className="hero-system-map" aria-label={language === "es" ? "Mapa de tres sistemas desarrollados por Andres Aya" : "Map of three systems built by Andres Aya"}>
-			<div className="map-titlebar"><span>{copy.mapLabel}</span><span className="online"><i /> ONLINE</span></div>
-			<div className="map-columns" aria-hidden="true"><span>{copy.signal}</span><span>SYSTEM</span><span>{copy.result}</span></div>
-			<div className="signal-lanes">
-				{lanes.map((lane, index) => (
-					<div className="signal-lane" key={lane.id} style={{ "--lane-delay": `${index * 0.55}s` } as React.CSSProperties}>
-						<span className="signal-terminal">{lane.input}</span>
-						<span className="signal-track" aria-hidden="true"><i /></span>
-						<span className={`signal-hub ${lane.id}`}><ProjectMark id={lane.id} /></span>
-						<span className="signal-track outgoing" aria-hidden="true"><i /></span>
-						<strong>{lane.output}</strong>
-					</div>
-				))}
+		<div className="identity-module">
+			<div className="module-topline"><span>{copy.profileLabel}</span><span className="online"><i /> {copy.profileStatus}</span></div>
+			<div className="portrait-window">
+				<Image priority src="/afaya.jpg" alt={copy.portraitAlt} fill sizes="(max-width: 900px) 88vw, 470px" />
+				<div className="portrait-shade" aria-hidden="true" />
+				<span className="portrait-index" aria-hidden="true">AA / 01</span>
+				<span className="portrait-note">{copy.profileNote}</span>
 			</div>
-			<div className="map-footer">
-				<div className="map-profile"><Image priority src="/afaya.jpg" alt={copy.portraitAlt} width={48} height={48} /><span><small>BUILT BY</small><strong>ANDRES AYA</strong></span></div>
-				<span>{copy.mapStatus}</span>
+			<div className="module-data">
+				<div><span>ANDRES AYA</span><strong>SOFTWARE ENGINEER</strong></div>
+				<small>{copy.profileRole}</small>
 			</div>
 		</div>
 	);
@@ -390,15 +316,15 @@ function Hero() {
 				</h1>
 				<p className="hero-body">{copy.body}</p>
 				<div className="hero-actions">
-					<a className="core-button primary" href="#projects">{copy.primary}<ArrowIcon /></a>
-					<a className="core-button secondary" href="#trajectory">{copy.secondary}</a>
+					<a className="core-button primary" href="#trajectory">{copy.primary}<ArrowIcon /></a>
+					<a className="core-button secondary" href="#capabilities">{copy.secondary}</a>
 				</div>
 				<div className="hero-meta">
 					<span className="availability"><i />{copy.availability}</span>
 					<span>{copy.location}</span>
 				</div>
 			</div>
-			<HeroSignalMap />
+			<HeroPortrait />
 		</section>
 	);
 }
@@ -427,81 +353,6 @@ function SectionHeading({ id, kicker, title, body }: { id: string; kicker: strin
 				<p>{body}</p>
 			</div>
 		</header>
-	);
-}
-
-function ProjectSignalVisual({ project }: { project: Project }) {
-	const { language } = useLanguage();
-	const details = FEATURED_CASES[project.id as keyof typeof FEATURED_CASES];
-	const id = project.id as "whatsper" | "notiauto" | "edge-tts";
-
-	return (
-		<div className="project-signal-visual" aria-label={`${project.name}: ${details.input[language]} → ${details.output[language]}`}>
-			<div className="visual-chrome"><span>SIGNAL ROUTE / {project.name.toUpperCase()}</span><span>PRODUCTION</span></div>
-			<div className="project-route">
-				<span className="route-endpoint"><small>INPUT</small><strong>{details.input[language]}</strong></span>
-				<span className="route-line" aria-hidden="true"><i /></span>
-				<span className={`route-core ${id}`}><ProjectMark id={id} /></span>
-				<span className="route-line" aria-hidden="true"><i /></span>
-				<span className="route-endpoint output"><small>OUTPUT</small><strong>{details.output[language]}</strong></span>
-			</div>
-			<div className="route-log" aria-hidden="true"><span>✓ input received</span><span>✓ system processed</span><span>✓ outcome delivered</span></div>
-		</div>
-	);
-}
-
-function ProjectsSection() {
-	const { language } = useLanguage();
-	const copy = COPY[language].projects;
-	const featuredIds = ["whatsper", "notiauto", "edge-tts"];
-	const featured = featuredIds.map((id) => projects.find((project) => project.id === id)).filter(Boolean) as Project[];
-	const archive = projects.filter((project) => !featuredIds.includes(project.id));
-
-	return (
-		<section className="core-section projects-section" id="projects" aria-labelledby="projects-title">
-			<SectionHeading id="projects-title" kicker={copy.kicker} title={copy.title} body={copy.body} />
-			<div className="mission-list">
-				{featured.map((project, index) => {
-					const details = FEATURED_CASES[project.id as keyof typeof FEATURED_CASES];
-					return (
-						<article className="mission-card" key={project.id} aria-labelledby={`project-${project.id}`}>
-							<ProjectSignalVisual project={project} />
-							<div className="mission-content">
-								<div className="mission-label"><span>0{index + 1}</span>{copy.featured}</div>
-								<h3 id={`project-${project.id}`}>{project.name}</h3>
-								<p className="mission-summary">{project.description[language]}</p>
-								<dl className="case-facts">
-									<div><dt>{copy.challenge}</dt><dd>{details.challenge[language]}</dd></div>
-									<div><dt>{copy.contribution}</dt><dd>{details.contribution[language]}</dd></div>
-									<div><dt>{copy.proof}</dt><dd>{details.proof[language]}</dd></div>
-								</dl>
-								<div className="mission-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-								<div className="mission-actions">
-									<a className="case-link" href={`${language === "en" ? "/en" : ""}/projects/${project.id}/`}>{copy.caseStudy}<ArrowIcon /></a>
-									<a href={project.href} target="_blank" rel="noreferrer">{copy.open}<ArrowIcon /></a>
-									{project.repo && project.repo !== project.href ? <a className="muted" href={project.repo} target="_blank" rel="noreferrer">{copy.source}</a> : null}
-								</div>
-							</div>
-						</article>
-					);
-				})}
-			</div>
-
-			<div className="archive-header">
-				<div><p className="system-kicker">LAB / {String(archive.length).padStart(2, "0")}</p><h3>{copy.library}</h3></div>
-				<p>{copy.libraryBody}</p>
-			</div>
-			<div className="project-archive">
-				{archive.map((project, index) => (
-					<a key={project.id} href={project.href} target="_blank" rel="noreferrer" className="archive-item">
-						<span className="archive-number">{String(index + 1).padStart(2, "0")}</span>
-						<div><strong>{project.name}</strong><span>{project.tags.slice(0, 3).join(" · ")}</span></div>
-						<ArrowIcon />
-					</a>
-				))}
-			</div>
-			<a className="ecosystem-link" href="https://github.com/andresayac?tab=repositories" target="_blank" rel="noreferrer"><GitHub />{copy.all}<ArrowIcon /></a>
-		</section>
 	);
 }
 
@@ -584,8 +435,8 @@ function CapabilitiesSection() {
 		<section className="core-section capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
 			<SectionHeading id="capabilities-title" kicker={copy.kicker} title={copy.title} body={copy.body} />
 			<div className="capability-interface">
-				<div className="capability-matrix-shell">
-					<div className="matrix-titlebar"><span>{copy.matrix}</span><span>evidence.json</span></div>
+				<div className="capability-selector">
+					<div className="matrix-titlebar"><span>{copy.matrix}</span><span>profile.json</span></div>
 					<div className="capability-tabs" role="tablist" aria-label={language === "es" ? "Capacidades" : "Capabilities"}>
 						{copy.groups.map((group, index) => (
 							<button
@@ -604,18 +455,9 @@ function CapabilitiesSection() {
 							</button>
 						))}
 					</div>
-					<div className="matrix-scroll">
-						<table>
-							<thead><tr><th scope="col">PROJECT</th>{copy.groups.map((group, index) => <th scope="col" key={group.id} className={active === index ? "active" : ""}><span>{group.index}</span></th>)}</tr></thead>
-							<tbody>
-								{EVIDENCE_ROWS.map((row) => (
-									<tr key={row.project}>
-										<th scope="row">{row.project}</th>
-										{copy.groups.map((group, index) => <td key={group.id} className={active === index ? "active" : ""}>{row.capabilities.includes(group.id as never) ? <span aria-label={language === "es" ? "Aplicada" : "Applied"}>●</span> : <i aria-hidden="true">—</i>}</td>)}
-									</tr>
-								))}
-							</tbody>
-						</table>
+					<div className="profile-manifesto">
+						<span>01</span>
+						<p>{language === "es" ? "No me interesa parecer experto en todo. Me interesa hacer las preguntas correctas, aprender rápido y entregar algo que se sienta pensado." : "I am not interested in looking like an expert in everything. I care about asking the right questions, learning fast and delivering something that feels considered."}</p>
 					</div>
 				</div>
 
@@ -625,7 +467,7 @@ function CapabilitiesSection() {
 					<h3>{selected.title}</h3>
 					<p className="panel-description">{selected.description}</p>
 					<div className="skill-matrix">{selected.skills.map((skill, index) => <span key={skill}><i>{String(index + 1).padStart(2, "0")}</i>{skill}</span>)}</div>
-					<div className="evidence"><span>{language === "es" ? "APLICADA EN" : "APPLIED IN"}</span>{selected.evidence.map((item) => <strong key={item}>{item}</strong>)}</div>
+					<div className="evidence"><span>{language === "es" ? "PRIORIZO" : "I PRIORITIZE"}</span>{selected.evidence.map((item) => <strong key={item}>{item}</strong>)}</div>
 				</div>
 			</div>
 		</section>
@@ -692,14 +534,14 @@ function Footer() {
 				<a href="https://twitter.com/andresayaa" target="_blank" rel="noreferrer" aria-label="X"><TwitterX /></a>
 			</div>
 			<a className="back-top" href="#top">{copy.back}<span>↑</span></a>
-			<p>© {new Date().getFullYear()} · AFAYA.COM.CO · PRODUCTS THAT MOVE SIGNALS</p>
+			<p>© {new Date().getFullYear()} · AFAYA.COM.CO · CURIOSITY WITH INTENTION</p>
 		</footer>
 	);
 }
 
 export function DigitalExperience() {
 	const { language } = useLanguage();
-	const sectionIds = useMemo(() => ["projects", "trajectory", "capabilities", "contact"], []);
+	const sectionIds = useMemo(() => ["trajectory", "capabilities", "contact"], []);
 	const activeSection = usePageSignals(sectionIds);
 
 	useEffect(() => {
@@ -713,7 +555,6 @@ export function DigitalExperience() {
 			<main className="digital-core" id="main-content">
 				<Hero />
 				<Metrics />
-				<ProjectsSection />
 				<JourneySection />
 				<CapabilitiesSection />
 				<ContactSection />

@@ -2,19 +2,14 @@
 
 ## Dirección del producto
 
-El portafolio presenta a Andres Aya como ingeniero de software y creador de productos. La identidad se basa en una idea verificable: construir sistemas que reciben una señal, toman una decisión y entregan un resultado.
+El portafolio presenta primero a Andres Aya: su retrato, su historia, su criterio y su forma de trabajar. Los proyectos son evidencia secundaria y viven en una ruta propia; no definen la jerarquía de la portada.
 
-Los tres casos principales son:
-
-- Whatsper: mensaje → orquestación → conversación.
-- NotiAuto: obligación → monitoreo → alerta.
-- Edge TTS: texto → cliente TTS → voz.
-
-La interfaz evita ventanas de código decorativas y efectos 3D permanentes. Usa tipografía, diagramas HTML/CSS, logos existentes y evidencia de producto.
+La interfaz evita efectos 3D permanentes y decoraciones que compitan con el contenido. Usa tipografía, fotografía, estructura editorial y color con contraste verificable.
 
 ## Rutas
 
 - `/` y `/en/`: portafolio en español e inglés.
+- `/projects/` y `/en/projects/`: archivo secundario de proyectos.
 - `/projects/[slug]/`: casos en español.
 - `/en/projects/[slug]/`: casos en inglés.
 
@@ -24,7 +19,8 @@ Los casos disponibles son `whatsper`, `notiauto` y `edge-tts`. Todas las rutas s
 
 ```text
 components/
-  DigitalExperience.tsx   # portada, sistemas, historia, evidencia y contacto
+  DigitalExperience.tsx   # portada personal, historia, perfil y contacto
+  ProjectsIndexPage.tsx   # archivo bilingüe de proyectos
   CaseStudyPage.tsx       # plantilla bilingüe de casos
   ProjectMark.tsx         # logos de los tres productos principales
 data/
@@ -47,10 +43,10 @@ pages/
 ## Calidad
 
 - `pnpm lint`: ESLint 9 con configuración flat y reglas Core Web Vitals.
-- `pnpm build`: exportación estática de las ocho páginas públicas.
+- `pnpm build`: exportación estática de las diez páginas públicas.
 - `pnpm build:sites`: prepara `dist/client` y el worker de Sites.
 - El sitio respeta navegación por teclado, movimiento reducido y rutas bilingües indexables.
-- La tarjeta social final está en `public/og.png`.
+- La fotografía personal es también la imagen social principal.
 
 ## Diseño
 

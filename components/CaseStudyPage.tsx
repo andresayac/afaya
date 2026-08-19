@@ -19,7 +19,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 	const currentIndex = CASE_STUDIES.findIndex((item) => item.slug === study.slug);
 	const next = CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length];
 	const labels = isSpanish ? {
-		back: "Volver al portafolio",
+		back: "Volver a proyectos",
 		open: "Abrir producto",
 		repo: "Explorar repositorio",
 		problem: "El problema",
@@ -31,7 +31,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 		next: "Siguiente sistema",
 		contact: "Hablar sobre un sistema",
 	} : {
-		back: "Back to portfolio",
+		back: "Back to projects",
 		open: "Open product",
 		repo: "Explore repository",
 		problem: "The problem",
@@ -69,13 +69,13 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 				<meta property="og:description" content={description} />
 				<meta property="og:type" content="article" />
 				<meta property="og:url" content={canonical} />
-				<meta property="og:site_name" content="Andres Aya — Product Builder" />
+				<meta property="og:site_name" content="Andres Aya — Software Engineer" />
 				<meta property="og:locale" content={isSpanish ? "es_CO" : "en_US"} />
-				<meta property="og:image" content="https://afaya.com.co/og.png" />
-				<meta name="twitter:card" content="summary_large_image" />
+				<meta property="og:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta name="twitter:card" content="summary" />
 				<meta name="twitter:title" content={title} />
 				<meta name="twitter:description" content={description} />
-				<meta name="twitter:image" content="https://afaya.com.co/og.png" />
+				<meta name="twitter:image" content="https://afaya.com.co/afaya.jpg" />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 			</Head>
 
@@ -93,7 +93,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 			<main className="case-main" id="case-content">
 				<section className="case-hero" aria-labelledby="case-title">
 					<div className="case-hero-copy">
-						<a className="case-back" href={`${prefix}/#projects`}>← {labels.back}</a>
+						<a className="case-back" href={`${prefix}/projects/`}>← {labels.back}</a>
 						<p className="system-kicker"><span>{study.index}</span>CASE STUDY · {study.category[language]}</p>
 						<div className={`case-project-mark ${study.slug}`}><ProjectMark id={study.slug} /></div>
 						<h1 id="case-title">{study.headline[language]}</h1>

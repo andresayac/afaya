@@ -8,11 +8,11 @@ export default function Home() {
 	const isSpanish = language === "es";
 	const canonical = isSpanish ? "https://afaya.com.co/" : "https://afaya.com.co/en/";
 	const title = isSpanish
-		? "Andres Aya — Ingeniero de software y creador de productos"
-		: "Andres Aya — Software Engineer & Product Builder";
+		? "Andres Aya — Ingeniero de software en Bogotá"
+		: "Andres Aya — Software Engineer in Bogotá";
 	const description = isSpanish
-		? "Ingeniero de software en Bogotá. Construyo productos que conversan, notifican y automatizan: WhatsApp, voz, inteligencia artificial y sistemas web."
-		: "Software engineer in Bogotá building products that converse, notify and automate across WhatsApp, voice, artificial intelligence and web systems.";
+		? "Portafolio personal de Andres Aya, ingeniero de software en Bogotá. Una historia de curiosidad, criterio visual, ingeniería, sistemas e inteligencia artificial."
+		: "The personal portfolio of Andres Aya, a software engineer in Bogotá. A story of curiosity, visual judgment, engineering, systems and artificial intelligence.";
 	const locale = isSpanish ? "es_CO" : "en_US";
 	const structuredData = {
 		"@context": "https://schema.org",
@@ -47,17 +47,17 @@ export default function Home() {
 				<meta property="og:description" content={description} />
 				<meta property="og:type" content="profile" />
 				<meta property="og:url" content={canonical} />
-				<meta property="og:site_name" content="Andres Aya — Product Builder" />
+				<meta property="og:site_name" content="Andres Aya — Software Engineer" />
 				<meta property="og:locale" content={locale} />
-				<meta property="og:image" content="https://afaya.com.co/og.png" />
-				<meta property="og:image:width" content="1200" />
-				<meta property="og:image:height" content="630" />
-				<meta property="og:image:alt" content={isSpanish ? "Andres Aya y tres sistemas conectados: Whatsper, NotiAuto y Edge TTS" : "Andres Aya and three connected systems: Whatsper, NotiAuto and Edge TTS"} />
+				<meta property="og:image" content="https://afaya.com.co/afaya.jpg" />
+				<meta property="og:image:width" content="640" />
+				<meta property="og:image:height" content="640" />
+				<meta property="og:image:alt" content={isSpanish ? "Retrato de Andres Aya" : "Portrait of Andres Aya"} />
 
-				<meta name="twitter:card" content="summary_large_image" />
+				<meta name="twitter:card" content="summary" />
 				<meta name="twitter:title" content={title} />
 				<meta name="twitter:description" content={description} />
-				<meta name="twitter:image" content="https://afaya.com.co/og.png" />
+				<meta name="twitter:image" content="https://afaya.com.co/afaya.jpg" />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 			</Head>
 			<DigitalExperience />

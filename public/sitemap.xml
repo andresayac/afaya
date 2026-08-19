@@ -18,6 +18,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://afaya.com.co/en/" />
   </url>
   <url>
+    <loc>https://afaya.com.co/projects/</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afaya.com.co/projects/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://afaya.com.co/en/projects/" />
+  </url>
+  <url>
+    <loc>https://afaya.com.co/en/projects/</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afaya.com.co/projects/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://afaya.com.co/en/projects/" />
+  </url>
+  <url>
     <loc>https://afaya.com.co/projects/whatsper/</loc>
     <lastmod>2026-08-18</lastmod>
     <priority>0.8</priority>
