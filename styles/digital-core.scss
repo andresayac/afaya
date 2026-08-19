@@ -759,6 +759,50 @@
 		> span { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; opacity: 0.66; }
 	}
 
+	.visual-logo--whatsper {
+		background:
+			radial-gradient(circle at 21% 35%, rgba(34, 105, 214, 0.42), transparent 30%),
+			linear-gradient(135deg, rgba(5, 12, 27, 0.42), rgba(2, 6, 18, 0.84));
+	}
+
+	.whatsper-logo-panel {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: min(78%, 480px);
+		padding: clamp(1.2rem, 3vw, 2.25rem);
+		border: 1px solid rgba(255, 255, 255, 0.62);
+		border-radius: 24px;
+		background: rgba(255, 255, 255, 0.93);
+		box-shadow:
+			0 30px 70px rgba(0, 0, 0, 0.34),
+			0 0 55px rgba(34, 105, 214, 0.2);
+		transform: perspective(900px) rotateX(3deg) rotateY(-4deg);
+		transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 7px;
+			border: 1px solid rgba(34, 105, 214, 0.12);
+			border-radius: 17px;
+			pointer-events: none;
+		}
+	}
+
+	.whatsper-logo {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	&:hover .whatsper-logo-panel {
+		box-shadow:
+			0 36px 90px rgba(0, 0, 0, 0.4),
+			0 0 70px rgba(34, 105, 214, 0.3);
+		transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(-5px);
+	}
+
 	.visual-code > span {
 		font-size: clamp(5rem, 12vw, 10rem);
 		font-weight: 900;

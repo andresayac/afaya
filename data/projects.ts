@@ -11,8 +11,8 @@ export interface Project {
 	repo?: string;
 	/** Screenshot image path in /public (optional) */
 	image?: string;
-	/** Use a logo component instead of an image (e.g. NotiAuto) */
-	logo?: "notiauto";
+	/** Use a logo component instead of a screenshot */
+	logo?: "whatsper" | "notiauto";
 	/** Tech stack tags */
 	tags: string[];
 	/** GitHub stars (optional) */
@@ -34,7 +34,7 @@ export const projects: Project[] = [
 			en: "Platform that helps companies stay in touch with their customers by sending WhatsApp messages.",
 		},
 		href: "https://whatsper.co",
-		image: "/whatsper.png",
+		logo: "whatsper",
 		tags: ["TypeScript", "WhatsApp", "SaaS"],
 		accent: "linear-gradient(135deg, #007CF0, #00DFD8)",
 		featured: true,

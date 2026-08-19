@@ -7,6 +7,7 @@ import { projects, Project } from "../data/projects";
 import { useScramble } from "../hooks/useScramble";
 import { GitHub, LinkedIn, TwitterX } from "./images";
 import { NotiAutoLogo } from "./icons/NotiAutoLogo";
+import { WhatsperLogo } from "./icons/WhatsperLogo";
 import { TextWithLinks } from "./TextWithLinks";
 
 const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false });
@@ -361,6 +362,16 @@ function SectionHeading({ kicker, title, body }: { kicker: string; title: string
 
 function ProjectVisual({ project }: { project: Project }) {
 	const { language } = useLanguage();
+	if (project.logo === "whatsper") {
+		return (
+			<div className="visual-logo visual-logo--whatsper">
+				<div className="whatsper-logo-panel">
+					<WhatsperLogo className="whatsper-logo" />
+				</div>
+				<span>MESSAGING / SAAS</span>
+			</div>
+		);
+	}
 	if (project.logo === "notiauto") {
 		return (
 			<div className="visual-logo">
